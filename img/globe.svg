@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Icône globe dessinée en SVG, sans fond (donc transparente) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#333333" stroke-width="4">
+  <!-- Contour du globe -->
+  <circle cx="32" cy="32" r="29"/>
+  <!-- Méridien ovale -->
+  <ellipse cx="32" cy="32" rx="14" ry="29"/>
+  <!-- Ligne verticale et trois lignes horizontales -->
+  <path d="M32 3V61 M3 32H61 M8 17H56 M8 47H56"/>
+</svg>
