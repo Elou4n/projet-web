@@ -209,7 +209,8 @@ async function demanderIA() {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "ministral-3:8b",
+      model: "qwen4:35b-a3b",
+      effort: "low", // moins de réflexion, donc une réponse plus rapide
       system: CONTEXTE,
       // On envoie seulement les derniers messages
       messages: conversation.slice(-7)
