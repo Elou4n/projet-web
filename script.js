@@ -111,8 +111,9 @@ document.querySelector("#newsletter-fermer").addEventListener("click", function 
 // ----- Chatbot : Sam, le ranger de safari -----
 
 // Attention : cette clé est visible par tout le monde, car le site est public.
+// Elle est écrite directement dans le HTML de chaque page (balise <script> juste avant celle-ci).
 // Elle est limitée (quota par semaine) et devra être supprimée après le projet.
-const CLE_API = "mck_2d82ddb5_K3uvD08H0GIaSrz2BLm_9hDt4riswRRY";
+const CLE_API = window.CLE_API_MINICHAT;
 const ADRESSE_API = "https://e.dinatox.ch/api/v1/chat";
 
 // La langue de la page : "fr" ou "en"
