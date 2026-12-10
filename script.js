@@ -111,29 +111,52 @@ function ouvrirNewsletter() {
   revelation.hidden = true;
   caseTranquille.checked = false;
   popup.showModal();
+  voixArretee = false; // nouvelle ouverture : la voix peut reprendre
   lancerVoix();
 }
 
-// La voix qui répète « Mettez votre e-mail ! » en boucle (générée avec MiniChat)
+// La voix qui répète « Mettez votre e-mail ! » (générée avec MiniChat)
 const voix = new Audio(document.documentElement.lang === "en" ? "audio/enter-email.mp3" : "audio/mettez-email.mp3");
-voix.loop = true;
+// Vrai dès que la personne a cliqué « Continuer » ou « non merci » : plus aucun son
+let voixArretee = false;
+let minuteurVoix;
 
-// Le navigateur n'autorise le son qu'après un clic de la personne sur le site.
-// play() échoue donc avant le premier clic : on ignore simplement l'erreur.
-function lancerVoix() {
-  // Seulement tant que le formulaire est affiché (pas pendant la révélation)
-  if (popup.open && !formulaire.hidden) {
+// Joue la phrase une fois, seulement si le formulaire est encore affiché
+function direPhrase() {
+  if (popup.open && !formulaire.hidden && !voixArretee) {
+    // Le navigateur refuse le son avant le premier clic sur le site : on ignore l'erreur
     voix.play().catch(function () {});
   }
 }
 
+// À la fin de la phrase, on attend 1 seconde puis on la redit.
+// Une seule voix à la fois : on ne relance jamais pendant qu'elle parle
+voix.addEventListener("ended", function () {
+  clearTimeout(minuteurVoix);
+  minuteurVoix = setTimeout(direPhrase, 1000);
+});
+
+function lancerVoix() {
+  if (voix.paused) {
+    clearTimeout(minuteurVoix);
+    direPhrase();
+  }
+}
+
+// Arrête tout : la phrase en cours et la prochaine répétition
 function couperVoix() {
+  voixArretee = true;
+  clearTimeout(minuteurVoix);
   voix.pause();
   voix.currentTime = 0;
 }
 
 // Si la fenêtre s'est ouverte avant tout clic, la voix démarre au premier clic sur le site
 document.addEventListener("click", lancerVoix);
+
+// Accepter ou refuser coupe la voix tout de suite (même si l'e-mail n'est pas valable)
+document.querySelector("#newsletter-form .bouton-piege").addEventListener("click", couperVoix);
+document.querySelector("#newsletter-refus").addEventListener("click", couperVoix);
 
 // Fermée (bouton ou touche Échap) : la voix s'arrête et la case compte
 popup.addEventListener("close", function () {
