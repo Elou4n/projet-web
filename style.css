@@ -706,3 +706,17 @@ footer a:focus-visible {
     height: 40px;
   }
 }
+
+/* Les icônes des conseils */
+.symbole img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 500px) {
+  .symbole img {
+    width: 48px;
+    height: 48px;
+  }
+}
