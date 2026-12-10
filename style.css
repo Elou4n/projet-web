@@ -74,6 +74,30 @@ h1 {
   line-height: 1.2;
 }
 
+/* La galerie : autant de colonnes que la largeur le permet */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* Toutes les photos ont le même format, sans être déformées */
+.galerie img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Choisit la partie de la photo qu'on garde visible */
+.galerie .cadre-haut {
+  object-position: center 22%;
+}
+
+.galerie .cadre-bas {
+  object-position: center 72%;
+}
+
 /* Le bouton « Regarder » */
 #bouton-regarder {
   display: block;
