@@ -84,6 +84,101 @@ h1 {
   line-height: 1.2;
 }
 
+/* ----- Page Voyage ----- */
+.voyage {
+  flex: 1;
+  padding: 32px 12px;
+  text-align: center;
+}
+
+/* Flèche, photo et flèche côte à côte */
+.carrousel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.diapos {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Sert de repère pour placer le texte par-dessus la photo */
+.diapo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.diapo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Choisit la partie de la photo qu'on garde visible */
+.diapo .cadre-haut {
+  object-position: center top;
+}
+
+.diapo .cadre-bas {
+  object-position: center bottom;
+}
+
+/* Le fondu noir en bas de la photo, avec le texte blanc */
+.diapo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 80px 20px 20px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.9));
+  color: white;
+  text-align: left;
+}
+
+.diapo h2 {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+.diapo p {
+  margin: 4px 0 0;
+}
+
+/* La petite étiquette, par exemple « Safari » */
+.tag {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: #a8480c;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* Les boutons flèches, sans le style habituel d'un bouton */
+.fleche {
+  flex-shrink: 0;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.fleche img {
+  display: block;
+}
+
+/* La flèche grossit un peu au passage de la souris */
+.fleche:hover {
+  transform: scale(1.15);
+}
+
 /* Le bouton « Regarder » */
 #bouton-regarder {
   display: block;
@@ -137,6 +232,15 @@ footer a:focus-visible {
 
 /* Sur téléphone : en-tête centré et titre plus petit */
 @media (max-width: 700px) {
+  .carrousel {
+    gap: 4px;
+  }
+
+  .fleche img {
+    width: 24px;
+    height: auto;
+  }
+
   header {
     justify-content: center;
   }

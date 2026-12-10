@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Adapte la page à la largeur du téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Texte affiché dans l'onglet du navigateur -->
+  <title>Afrique du Sud · Voyage</title>
+  <!-- Feuille de style et script du site -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- En-tête : langue et menu -->
+  <header>
+    <!-- En haut à gauche : lien vers la version anglaise -->
+    <a class="langue" href="voyage-en.html">
+      <img src="img/globe.svg" alt="" width="24" height="24">
+      FR / EN
+    </a>
+
+    <!-- Menu commun à toutes les pages (alt vide : le texte suffit) -->
+    <nav>
+      <a href="index.html"><img src="img/accueil.svg" alt="" width="24" height="24"> Accueil</a>
+      <a href="voyage.html"><img src="img/voyage.svg" alt="" width="24" height="24"> Voyage</a>
+      <a href="conseils.html"><img src="img/conseils.svg" alt="" width="24" height="24"> Conseils</a>
+    </nav>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="voyage">
+    <h1>Le voyage</h1>
+
+    <!-- Carrousel : flèche, photo, flèche -->
+    <section class="carrousel" aria-label="Photos du voyage">
+      <button type="button" class="fleche" id="precedent" aria-label="Photo précédente">
+        <img src="img/fleche-gauche.svg" alt="" width="40" height="64">
+      </button>
+
+      <!-- Une seule photo est visible, les autres ont l'attribut hidden -->
+      <div class="diapos" aria-live="polite">
+        <figure class="diapo">
+          <img class="cadre-bas" src="img/photos/zebres-piste.jpg" alt="Des zèbres traversent une piste de terre sous un ciel bleu">
+          <figcaption>
+            <span class="tag">Safari</span>
+            <h2>Priorité aux zèbres</h2>
+            <p>Ici, ce sont eux qui traversent quand ils veulent.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/rhinoceros.jpg" alt="Un rhinocéros marche dans la brousse">
+          <figcaption>
+            <span class="tag">Safari</span>
+            <h2>Le rhinocéros</h2>
+            <p>Un géant tranquille au milieu de la brousse.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/zebres-point-eau.jpg" alt="Deux zèbres boivent au bord de l'eau">
+          <figcaption>
+            <span class="tag">Safari</span>
+            <h2>La pause à l'eau</h2>
+            <p>Deux zèbres viennent boire au point d'eau.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img class="cadre-haut" src="img/photos/calao.jpg" alt="Un calao à bec jaune perché dans un arbre sans feuilles">
+          <figcaption>
+            <span class="tag">Safari</span>
+            <h2>Le calao</h2>
+            <p>Impossible de rater son grand bec jaune.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/soleil-savane.jpg" alt="Le soleil se couche sur la savane">
+          <figcaption>
+            <span class="tag">Savane</span>
+            <h2>Coucher de soleil</h2>
+            <p>Le ciel devient orange et la savane se calme.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/canyon.jpg" alt="Un immense canyon avec une rivière au fond">
+          <figcaption>
+            <span class="tag">Nature</span>
+            <h2>Le grand canyon</h2>
+            <p>Une vue qui s'étend à perte de vue.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/marmites-rocheuses.jpg" alt="Des rochers orangés creusés par l'eau">
+          <figcaption>
+            <span class="tag">Nature</span>
+            <h2>La roche sculptée</h2>
+            <p>L'eau a creusé ces formes dans la pierre.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/cascade-aloes.jpg" alt="Une cascade au milieu de la forêt, avec des fleurs rouges devant">
+          <figcaption>
+            <span class="tag">Nature</span>
+            <h2>La cascade</h2>
+            <p>De la verdure, des fleurs rouges et le bruit de l’eau.</p>
+          </figcaption>
+        </figure>
+        <figure class="diapo" hidden>
+          <img src="img/photos/fresque-constitution.jpg" alt="Une fresque aux dessins colorés avec le drapeau sud-africain">
+          <figcaption>
+            <span class="tag">Johannesburg</span>
+            <h2>Nous avons des droits</h2>
+            <p>Une fresque colorée qui célèbre la Constitution.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <button type="button" class="fleche" id="suivant" aria-label="Photo suivante">
+        <img src="img/fleche-droite.svg" alt="" width="40" height="64">
+      </button>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>Elouan Klein · 3MOCINF1 · Gymnase du Bugnon</p>
+
+    <!-- Crédits : la liste s'ouvre quand on clique sur le titre -->
+    <details>
+      <summary>Crédits et sources</summary>
+      <p>Images : logos (globe, maison, avion, bulle, flèches) dessinés en SVG avec l'IA Claude.</p>
+      <p>Photos : prises en Afrique du Sud en 2024.</p>
+      <p>Polices : Georgia et Trebuchet MS, des polices déjà installées sur l'ordinateur.</p>
+      <p>Faits sur Johannesburg : <a href="https://fr.wikipedia.org/wiki/Johannesbourg">Wikipédia, « Johannesbourg »</a>, consulté le 10 décembre 2026.</p>
+      <p>Code et textes réalisés avec l'aide de l'IA Claude.</p>
+    </details>
+  </footer>
+</body>
+</html>
