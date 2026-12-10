@@ -764,6 +764,13 @@ footer a:focus-visible {
   cursor: pointer;
 }
 
+/* Icône du chapeau de ranger, générée par IA, devant le texte */
+.icone-ranger {
+  height: 1.2em;
+  width: auto;
+  vertical-align: -0.25em;
+}
+
 /* La fenêtre de discussion, au-dessus du bouton */
 .ranger {
   position: fixed;
