@@ -762,6 +762,18 @@ footer a:focus-visible {
   background-position: -120px 0;
 }
 
+/* Il retombe sur ses pieds : il plie un peu les genoux en touchant le sol */
+.bouton-ranger.atterrit .ranger-flottant {
+  transform-origin: 50% 100%;
+  animation: atterrir 0.35s ease-out;
+}
+
+@keyframes atterrir {
+  40% {
+    transform: scale(1.15, 0.8);
+  }
+}
+
 /* Il se relève en rebondissant */
 .bouton-ranger.releve .ranger-flottant {
   transform-origin: 50% 100%;

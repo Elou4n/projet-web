@@ -497,6 +497,7 @@ boutonRanger.addEventListener("pointerdown", function (event) {
   }
   // On peut le rattraper à tout moment : en plein vol, KO ou en train de se relever
   if (attrape) {
+    boutonRanger.classList.remove("atterrit");
     arreterChute();
     attrape = false;
     poseFlottant("repos");
@@ -538,11 +539,9 @@ boutonRanger.addEventListener("pointermove", function (event) {
     attraper();
   }
   placerSam(event.clientX - depart.dx, event.clientY - depart.dy);
-  // On garde les positions des 100 dernières millisecondes
+  // On garde les dernières positions de la souris, pour connaître sa vitesse au moment du lâcher
   traces.push({ x: event.clientX, y: event.clientY, t: event.timeStamp });
-  traces = traces.filter(function (trace) {
-    return event.timeStamp - trace.t < 100;
-  });
+  traces = traces.slice(-6);
   // Il penche dans le sens où on le tire, plus ou moins selon la vitesse
   const vitesse = event.clientX - ancienX;
   ancienX = event.clientX;
@@ -550,7 +549,7 @@ boutonRanger.addEventListener("pointermove", function (event) {
 });
 
 // On le lâche : il tombe jusqu'en bas de l'écran
-function lacher() {
+function lacher(event) {
   depart = null;
   if (!glisse) {
     // C'était un simple clic : il ouvre la discussion.
@@ -566,13 +565,18 @@ function lacher() {
   boutonRanger.classList.remove("attrape");
   boutonRanger.style.rotate = "";
   poseFlottant("choc2");
-  // La vitesse de la souris juste avant le lâcher (en pixels par image, environ 16 ms)
+  // Seule la force du tout dernier moment compte : les mouvements des 50 dernières
+  // millisecondes avant le lâcher. Si la souris était arrêtée, il tombe tout droit.
+  const recentes = traces.filter(function (trace) {
+    return event.timeStamp - trace.t < 50;
+  });
   let vx = 0;
   let vy = 0;
-  if (traces.length >= 2) {
-    const premiere = traces[0];
-    const derniere = traces[traces.length - 1];
+  if (recentes.length >= 2) {
+    const premiere = recentes[0];
+    const derniere = recentes[recentes.length - 1];
     const duree = Math.max(derniere.t - premiere.t, 1);
+    // en pixels par image (une image dure environ 16 ms)
     vx = ((derniere.x - premiere.x) / duree) * 16;
     vy = ((derniere.y - premiere.y) / duree) * 16;
   }
@@ -623,13 +627,40 @@ function lancer(vx, vy) {
       enVol = false;
       boutonRanger.style.rotate = "";
       placerSam(x, hauteurSol());
-      ecraser();
+      // Tombé pas trop vite (pas de trop haut, pas lancé fort) : il se rattrape sur ses pieds.
+      // Sinon il s'écrase KO.
+      if (vy < 20 && Math.abs(vx) < 8) {
+        retomberSurSesPieds();
+      } else {
+        ecraser();
+      }
     } else {
       placerSam(x, y);
       requestAnimationFrame(image);
     }
   }
   requestAnimationFrame(image);
+}
+
+// Il se rattrape : il plie les genoux en touchant le sol, souffle, puis reprend sa place
+async function retomberSurSesPieds() {
+  const maSequence = ++sequence;
+  bulleSam.textContent = texteBulle;
+  sessionStorage.setItem("samX", parseFloat(boutonRanger.style.left));
+  boutonRanger.classList.add("atterrit");
+  poseFlottant("saut");
+  await pause(350);
+  if (maSequence !== sequence) {
+    return;
+  }
+  boutonRanger.classList.remove("atterrit");
+  poseFlottant("soulage");
+  await pause(900);
+  if (maSequence !== sequence) {
+    return;
+  }
+  poseFlottant("repos");
+  attrape = false;
 }
 
 // Il s'écrase couché par terre, KO, la jambe pliée qui tremble, les oiseaux tournent ;
