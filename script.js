@@ -13,31 +13,46 @@ let numero = 0;
 // Les petites photos sous le carrousel
 const miniatures = document.querySelectorAll(".miniature");
 
-// Cache la photo actuelle et montre la nouvelle
-function montrerDiapo(nouveau) {
+// Vrai pendant l'animation : on ignore alors les clics et les touches (anti-spam)
+let enAnimation = false;
+
+// Cache la photo actuelle et montre la nouvelle, avec une animation
+// sens = 1 : la photo arrive de la droite, sens = -1 : de la gauche
+function montrerDiapo(nouveau, sens) {
+  if (enAnimation) {
+    return;
+  }
+  enAnimation = true;
   diapos[numero].hidden = true;
   miniatures[numero].removeAttribute("aria-current");
   // Le reste de la division fait revenir au début après la dernière photo
   numero = (nouveau + diapos.length) % diapos.length;
-  diapos[numero].hidden = false;
+  const diapo = diapos[numero];
+  diapo.hidden = false;
+  diapo.classList.add(sens === 1 ? "entre-droite" : "entre-gauche");
   miniatures[numero].setAttribute("aria-current", "true");
+  // Quand l'animation (0,45 s) est finie, on la retire et on débloque
+  setTimeout(function () {
+    diapo.classList.remove("entre-droite", "entre-gauche");
+    enAnimation = false;
+  }, 450);
 }
 
 // Un clic sur une miniature affiche la photo qui a le même numéro
 miniatures.forEach(function (miniature, i) {
   miniature.addEventListener("click", function () {
-    montrerDiapo(i);
+    montrerDiapo(i, i > numero ? 1 : -1);
   });
 });
 
 // Ce code ne s'exécute que sur les pages qui ont un carrousel
 if (diapos.length > 0) {
   precedent.addEventListener("click", function () {
-    montrerDiapo(numero - 1);
+    montrerDiapo(numero - 1, -1);
   });
 
   suivant.addEventListener("click", function () {
-    montrerDiapo(numero + 1);
+    montrerDiapo(numero + 1, 1);
   });
 
   // Les flèches du clavier marchent aussi
@@ -47,10 +62,10 @@ if (diapos.length > 0) {
       return;
     }
     if (event.key === "ArrowLeft") {
-      montrerDiapo(numero - 1);
+      montrerDiapo(numero - 1, -1);
     }
     if (event.key === "ArrowRight") {
-      montrerDiapo(numero + 1);
+      montrerDiapo(numero + 1, 1);
     }
   });
 }
@@ -61,31 +76,46 @@ const popup = document.querySelector("#newsletter");
 const formulaire = document.querySelector("#newsletter-form");
 const revelation = document.querySelector("#newsletter-revelation");
 
-// Ouvre la fenêtre une seule fois par visite
+// Devient vrai quand la personne a « donné » son adresse : on arrête alors
+let inscrit = false;
+// Dernière fois où on a vu la fenêtre ouverte (sert à savoir depuis quand elle est fermée)
+let derniereFois = 0;
+
+// Ouvre la fenêtre, sauf si elle est déjà ouverte ou si la personne est « inscrite »
 function ouvrirNewsletter() {
-  if (!sessionStorage.getItem("newsletterVue")) {
-    popup.showModal();
-    // On retient seulement que la fenêtre a été vue, jamais l'adresse
-    sessionStorage.setItem("newsletterVue", "oui");
+  if (inscrit || popup.open) {
+    return;
   }
+  popup.showModal();
 }
 
-// Moment 1 : après 10 secondes, en pleine lecture
-setTimeout(ouvrirNewsletter, 10000);
+// Moment 1 : 5 secondes après l'arrivée, en pleine lecture
+setTimeout(ouvrirNewsletter, 5000);
 
-// Moment 2 : quand la souris sort par le haut, pour quitter la page
+// Moment 2 : toutes les secondes on regarde la fenêtre.
+// Fermée depuis plus de 20 secondes ? Elle revient (c'est le dark pattern).
+setInterval(function () {
+  if (popup.open) {
+    derniereFois = Date.now();
+  } else if (derniereFois > 0 && Date.now() - derniereFois > 20000) {
+    ouvrirNewsletter();
+  }
+}, 1000);
+
+// Moment 3 : quand la souris sort par le haut, pour quitter la page
 document.documentElement.addEventListener("mouseleave", function (event) {
-  if (event.clientY <= 0) {
+  // Au moins 5 secondes après la dernière fois, pour ne pas harceler tout de suite
+  if (event.clientY <= 0 && Date.now() - derniereFois > 5000) {
     ouvrirNewsletter();
   }
 });
 
-// Moment 3 : au 3e clic sur la flèche, quand on clique sans réfléchir
+// Moment 4 : tous les 3 clics sur la flèche, quand on clique sans réfléchir
 let clics = 0;
 if (suivant) {
   suivant.addEventListener("click", function () {
     clics = clics + 1;
-    if (clics === 3) {
+    if (clics % 3 === 0) {
       ouvrirNewsletter();
     }
   });
@@ -95,6 +125,7 @@ if (suivant) {
 formulaire.addEventListener("submit", function (event) {
   event.preventDefault(); // empêche tout envoi du formulaire
   formulaire.reset(); // efface l'adresse tapée
+  inscrit = true; // la fenêtre ne reviendra plus
   formulaire.hidden = true;
   revelation.hidden = false;
 });
@@ -189,11 +220,77 @@ function changerPose(pose, retour) {
   }
 }
 
+// ----- Sam, le bouton vivant (12 poses au total) -----
+const flottant = document.querySelector("#ranger-flottant");
+
+function poseFlottant(nom) {
+  flottant.className = "ranger-flottant f-" + nom;
+}
+
+function pause(ms) {
+  return new Promise(function (fini) {
+    setTimeout(fini, ms);
+  });
+}
+
+// Sam n'a le droit de bouger que si la discussion est fermée
+function peutBouger() {
+  return ranger.hidden;
+}
+
+// Il alterne deux poses pendant une durée donnée
+async function alterner(poses, delai, fois) {
+  for (let i = 0; i < fois && peutBouger(); i++) {
+    poseFlottant(poses[i % poses.length]);
+    await pause(delai);
+  }
+}
+
+async function danser() {
+  boutonRanger.classList.add("rebond");
+  await alterner(["danse1", "saut", "danse2", "saut"], 320, 12);
+  boutonRanger.classList.remove("rebond");
+}
+
+async function marcher() {
+  // il part vers la gauche en marchant, regarde autour de lui, puis revient
+  boutonRanger.classList.add("decale");
+  await alterner(["marche1", "marche2"], 260, 7);
+  poseFlottant("pense");
+  await pause(1500);
+  boutonRanger.classList.remove("decale");
+  await alterner(["marche2", "marche1"], 260, 7);
+}
+
+async function appeler() {
+  await alterner(["appel", "repos"], 500, 6);
+}
+
+// Toutes les 5 à 9 secondes, Sam fait quelque chose au hasard
+async function vivre() {
+  const actions = [marcher, danser, appeler, danser];
+  while (true) {
+    await pause(5000 + Math.random() * 4000);
+    if (peutBouger() && !document.hidden) {
+      await actions[Math.floor(Math.random() * actions.length)]();
+      boutonRanger.classList.remove("decale", "rebond");
+      poseFlottant("repos");
+    }
+  }
+}
+
+// On ne bouge pas tout seul si la personne préfère moins de mouvement
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  vivre();
+}
+
 // Ouvre ou ferme la fenêtre
 function afficherRanger(ouvert) {
   ranger.hidden = !ouvert;
   boutonRanger.setAttribute("aria-expanded", ouvert);
   if (ouvert) {
+    boutonRanger.classList.remove("decale", "rebond");
+    poseFlottant("repos");
     changerPose("salut", 2500); // Sam salue quand on ouvre la fenêtre
     champQuestion.focus();
   } else {
@@ -257,6 +354,7 @@ rangerForm.addEventListener("submit", async function (event) {
   // Pas de deuxième question tant que la réponse n'est pas arrivée
   rangerForm.querySelector("button").disabled = true;
   changerPose("parle"); // Sam parle pendant qu'il réfléchit
+  poseFlottant("pense");
   try {
     bulle.textContent = await demanderIA();
     conversation.push({ role: "assistant", content: bulle.textContent });
@@ -266,5 +364,9 @@ rangerForm.addEventListener("submit", async function (event) {
   }
   rangerForm.querySelector("button").disabled = false;
   changerPose("montre", 3000); // Sam montre sa réponse, puis revient au repos
+  poseFlottant("montre");
+  setTimeout(function () {
+    poseFlottant("repos");
+  }, 3000);
   listeMessages.scrollTop = listeMessages.scrollHeight;
 });

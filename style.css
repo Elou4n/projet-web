@@ -746,41 +746,172 @@ footer a:focus-visible {
 
 /* ----- Chatbot du ranger ----- */
 
-/* Le bouton reste en bas à droite de l'écran */
+/* Le bouton, c'est Sam lui-même : il reste en bas à droite de l'écran */
 .bouton-ranger {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
+  right: 12px;
+  bottom: 6px;
   z-index: 10;
-  padding: 12px 18px;
-  border: 2px solid #ecd9ad;
-  border-radius: 30px;
-  background: #3f5226;
-  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #3b2a14;
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: bold;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   cursor: pointer;
+  /* sert quand Sam se déplace sur le côté */
+  transition: transform 1.6s linear;
 }
 
-/* Icône du chapeau de ranger, générée par IA, devant le texte */
-.icone-ranger {
-  height: 1.2em;
-  width: auto;
-  vertical-align: -0.25em;
+/* Sam marche vers la gauche, puis revient */
+.bouton-ranger.decale {
+  transform: translateX(-90px);
+}
+
+/* Sam fait des petits sauts quand il danse */
+.bouton-ranger.rebond .ranger-flottant {
+  animation: sautiller 0.6s ease-in-out infinite;
+}
+
+@keyframes sautiller {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* La bulle qui dit qu'il faut cliquer */
+.bulle-ranger {
+  position: relative;
+  margin-bottom: 8px;
+  padding: 5px 12px;
+  border: 2px solid #3f5226;
+  border-radius: 14px;
+  background: #fff8ea;
+  font-size: 0.9rem;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: flotter 1.6s ease-in-out infinite;
+}
+
+/* La petite pointe de la bulle, vers Sam */
+.bulle-ranger::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid #3f5226;
+  border-bottom: 2px solid #3f5226;
+  background: #fff8ea;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes flotter {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Une fois la discussion ouverte, la bulle n'est plus utile */
+.bouton-ranger[aria-expanded="true"] .bulle-ranger {
+  display: none;
+}
+
+/* Sam s'illumine quand on le survole ou qu'on le sélectionne au clavier */
+.bouton-ranger:hover .ranger-flottant,
+.bouton-ranger:focus-visible .ranger-flottant {
+  filter: drop-shadow(0 0 10px rgba(255, 220, 140, 0.95));
+}
+
+.bouton-ranger:focus-visible {
+  outline: 3px solid #ecd9ad;
+  border-radius: 12px;
+}
+
+/* Sam vient de deux planches de poses : poses.png (repos) et poses2.png (le reste).
+   Chaque case est affichée en 120 px de côté */
+.ranger-flottant {
+  width: 120px;
+  height: 120px;
+  background-repeat: no-repeat;
+  background-size: 480px 120px;
+  /* une ombre sous les pieds */
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.4));
+}
+
+.f-repos {
+  background-image: url("img/ranger/poses.png");
+  background-position: 0 0;
+}
+
+.f-appel,
+.f-danse1,
+.f-danse2,
+.f-saut,
+.f-marche1,
+.f-marche2,
+.f-pense,
+.f-montre {
+  background-image: url("img/ranger/poses2.png");
+  background-size: 480px 240px;
+}
+
+.f-appel {
+  background-position: 0 0;
+}
+
+.f-danse1 {
+  background-position: -120px 0;
+}
+
+.f-danse2 {
+  background-position: -240px 0;
+}
+
+.f-saut {
+  background-position: -360px 0;
+}
+
+.f-marche1 {
+  background-position: 0 -120px;
+}
+
+.f-marche2 {
+  background-position: -120px -120px;
+}
+
+.f-pense {
+  background-position: -240px -120px;
+}
+
+.f-montre {
+  background-position: -360px -120px;
+}
+
+/* Pour les personnes qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .bulle-ranger,
+  .bouton-ranger.rebond .ranger-flottant,
+  .diapo.entre-droite,
+  .diapo.entre-gauche {
+    animation: none;
+  }
 }
 
 /* La fenêtre de discussion, au-dessus du bouton */
 .ranger {
   position: fixed;
   right: 16px;
-  bottom: 76px;
+  bottom: 150px;
   z-index: 10;
   display: flex;
   flex-direction: column;
   width: min(360px, calc(100% - 32px));
-  height: min(480px, calc(100vh - 100px));
+  height: min(480px, calc(100vh - 170px));
   overflow: hidden;
   border: 3px solid #3f5226;
   border-radius: 14px;
@@ -907,4 +1038,27 @@ footer a:focus-visible {
   margin: 0;
   padding: 0 10px 8px;
   font-size: 0.7rem;
+}
+
+/* ----- Animation du carrousel : la nouvelle photo glisse depuis le côté ----- */
+.diapo.entre-droite {
+  animation: entre-droite 0.45s ease-out;
+}
+
+.diapo.entre-gauche {
+  animation: entre-gauche 0.45s ease-out;
+}
+
+@keyframes entre-droite {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+}
+
+@keyframes entre-gauche {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
 }
