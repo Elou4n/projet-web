@@ -1,6 +1,8 @@
 /* La feuille de style unique de tout le site. */
 /* Ambiance safari : sable, brun et orange de coucher de soleil. */
 
+/* ===== Tout le site ===== */
+
 /* La largeur d'un élément inclut ses marges intérieures */
 * {
   box-sizing: border-box;
@@ -17,6 +19,21 @@ body {
   color: #3b2a14;
   font-family: "Trebuchet MS", Verdana, sans-serif;
   line-height: 1.6;
+}
+
+/* Le titre : la première chose qu'on lit */
+h1 {
+  margin: 0 0 24px;
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 1.2;
+}
+
+/* Contour bien visible quand on navigue au clavier (touche Tab) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1f5c2e;
+  outline-offset: 2px;
 }
 
 /* En-tête : langue à gauche, menu à droite */
@@ -54,6 +71,44 @@ nav {
   flex-wrap: wrap;
   gap: 4px;
 }
+
+/* Pied de page vert savane */
+footer {
+  padding: 8px;
+  background: #3f5226;
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Les crédits dans le pied de page */
+footer summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Liens clairs pour rester lisibles sur le vert */
+footer a {
+  color: #ffe3a3;
+}
+
+footer summary:focus-visible,
+footer a:focus-visible {
+  outline-color: white;
+}
+
+/* Les crédits en liste */
+.credits {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  text-align: left;
+}
+
+.credits li {
+  margin-bottom: 4px;
+}
+
+/* ===== Page d'accueil ===== */
 
 /* La photo de l'accueil couvre toute la page, avec deux fondus légers */
 .page-accueil {
@@ -110,47 +165,115 @@ nav {
   font-size: 0.95rem;
 }
 
-/* Le titre : la première chose qu'on lit */
-h1 {
-  margin: 0 0 24px;
-  font-family: Georgia, serif;
-  font-size: 2.8rem;
-  line-height: 1.2;
+/* Le lien « Regarder », en forme de bouton */
+#bouton-regarder {
+  display: table;
+  margin-bottom: 32px;
+  padding: 14px 40px;
+  border-radius: 30px;
+  background: #a8480c;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-/* ----- Page Voyage ----- */
+#bouton-regarder:hover {
+  background: #833708;
+}
+
+/* ===== Page Voyage : sombre, sans défilement, seule la photo est en pleine lumière ===== */
+
+/* La page fait exactement la hauteur de l'écran */
+.page-voyage {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #100c08;
+  color: #d9cdb4;
+}
+
+.page-voyage header,
+.page-voyage footer {
+  background: #100c08;
+  border: none;
+}
+
+.page-voyage header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.page-voyage header a {
+  color: #d9cdb4;
+}
+
+/* Les logos passent en blanc */
+.page-voyage header img {
+  filter: brightness(0) invert(1);
+}
+
+.page-voyage header a:hover {
+  background: #2a2117;
+}
+
+.page-voyage a:focus-visible,
+.page-voyage button:focus-visible {
+  outline-color: white;
+}
+
+.page-voyage h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+/* Le contenu prend la place entre l'en-tête et le pied de page */
 .voyage {
   flex: 1;
-  padding: 32px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 8px 12px;
   text-align: center;
 }
 
-/* Flèche, photo et flèche côte à côte */
+/* Flèche, photo et flèche côte à côte ; la photo prend toute la hauteur qui reste */
 .carrousel {
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 16px;
+  min-height: 0;
 }
 
+/* La photo prend la place laissée par les flèches, sans dépasser */
 .diapos {
+  flex: 1 1 auto;
   width: 100%;
-  max-width: 420px;
+  max-width: 760px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
 }
 
 /* Sert de repère pour placer le texte par-dessus la photo */
 .diapo {
   position: relative;
+  height: 100%;
+  min-height: 0;
   margin: 0;
   overflow: hidden;
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 60px rgba(255, 190, 100, 0.25);
 }
 
 .diapo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -169,7 +292,7 @@ h1 {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 80px 20px 20px;
+  padding: 40px 20px 20px;
   background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.9));
   color: white;
   text-align: left;
@@ -194,6 +317,29 @@ h1 {
   font-weight: bold;
 }
 
+/* Animation : la nouvelle photo glisse depuis le côté */
+.diapo.entre-droite {
+  animation: entre-droite 0.45s ease-out;
+}
+
+.diapo.entre-gauche {
+  animation: entre-gauche 0.45s ease-out;
+}
+
+@keyframes entre-droite {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+}
+
+@keyframes entre-gauche {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+}
+
 /* Les boutons flèches, sans le style habituel d'un bouton */
 .fleche {
   flex-shrink: 0;
@@ -206,6 +352,7 @@ h1 {
 
 .fleche img {
   display: block;
+  max-height: 40vh;
 }
 
 /* La flèche grossit un peu au passage de la souris */
@@ -213,7 +360,78 @@ h1 {
   transform: scale(1.15);
 }
 
-/* ----- Page Conseils ----- */
+/* Les miniatures sous la grande photo, sur deux lignes */
+.miniatures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+/* Les miniatures sont un peu assombries, sauf celle qu'on regarde */
+.miniature {
+  flex: 0 0 50px;
+  height: 42px;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.miniature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.miniature .cadre-haut {
+  object-position: center 25%;
+}
+
+.miniature .cadre-bas {
+  object-position: center 80%;
+}
+
+.miniature:hover {
+  opacity: 0.9;
+}
+
+.miniature[aria-current="true"] {
+  border-color: #e8a04c;
+  opacity: 1;
+}
+
+/* Un pied de page sur une seule ligne */
+.page-voyage footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+  padding: 4px;
+  font-size: 0.8rem;
+}
+
+.page-voyage footer p {
+  margin: 0;
+}
+
+/* Les crédits ouverts ne prennent qu'une partie de l'écran */
+.page-voyage footer details[open] {
+  flex-basis: 100%;
+  max-height: 30vh;
+  overflow: auto;
+}
+
+/* ===== Page Conseils ===== */
+
 .conseils {
   flex: 1;
   width: 100%;
@@ -256,6 +474,11 @@ h1 {
   display: none;
 }
 
+.conseil summary:focus-visible {
+  outline: 3px solid #1f5c2e;
+  outline-offset: -6px;
+}
+
 /* Le symbole et le triangle sont centrés dans leur partie */
 .symbole,
 .triangle {
@@ -267,7 +490,13 @@ h1 {
 /* Le symbole, avec un trait à sa droite */
 .symbole {
   border-right: 3px solid #3b2a14;
-  font-size: 3rem;
+}
+
+/* Les icônes générées par IA */
+.symbole img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
 }
 
 /* Le titre et la petite phrase au milieu */
@@ -359,110 +588,27 @@ h1 {
   }
 }
 
-/* Pas d'animation pour les personnes qui les ont désactivées */
-@media (prefers-reduced-motion: reduce) {
-  .conseil[open] .detail {
-    animation: none;
-  }
+/* La vidéo YouTube sous les conseils */
+.video {
+  width: 100%;
+  max-width: 760px;
+  margin: 32px auto 0;
 }
 
-/* Sur téléphone, les parties de gauche et de droite sont plus étroites */
-@media (max-width: 500px) {
-  .conseil summary {
-    grid-template-columns: 70px 1fr 50px;
-  }
-
-  .symbole {
-    font-size: 2rem;
-  }
-
-  .resume strong {
-    font-size: 1.2rem;
-  }
+.video h2 {
+  font-family: Georgia, serif;
 }
 
-.conseil summary:focus-visible {
-  outline: 3px solid #1f5c2e;
-  outline-offset: -6px;
-}
-
-/* Le bouton « Regarder » */
-#bouton-regarder {
-  display: table;
-  text-decoration: none;
-  margin-bottom: 32px;
-  padding: 14px 40px;
+/* La vidéo prend toute la largeur et garde la forme d'un écran */
+.video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: none;
-  border-radius: 30px;
-  background: #a8480c;
-  color: white;
-  font-family: inherit;
-  font-size: 1.2rem;
-  font-weight: bold;
-  cursor: pointer;
+  border-radius: 16px;
 }
 
-#bouton-regarder:hover {
-  background: #833708;
-}
-
-/* Contour bien visible quand on navigue au clavier (touche Tab) */
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid #1f5c2e;
-  outline-offset: 2px;
-}
-
-/* Pied de page vert savane */
-footer {
-  padding: 8px;
-  background: #3f5226;
-  color: white;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-/* Les crédits dans le pied de page */
-footer summary {
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-/* Liens clairs pour rester lisibles sur le vert */
-footer a {
-  color: #ffe3a3;
-}
-
-footer summary:focus-visible,
-footer a:focus-visible {
-  outline-color: white;
-}
-
-/* Sur téléphone : en-tête centré et titre plus petit */
-@media (max-width: 700px) {
-  .carrousel {
-    gap: 4px;
-  }
-
-  .fleche img {
-    width: 40px;
-    height: auto;
-  }
-
-  header {
-    justify-content: center;
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
-
-  .accueil h1 {
-    font-size: 3rem;
-  }
-}
-
-/* ----- Newsletter (dark pattern volontaire) ----- */
+/* ===== Newsletter (dark pattern volontaire) ===== */
 
 .newsletter {
   max-width: 320px;
@@ -479,7 +625,8 @@ footer a:focus-visible {
   background: rgba(0, 0, 0, 0.6);
 }
 
-.newsletter input {
+/* Le champ e-mail */
+.newsletter input[type="email"] {
   display: block;
   width: 100%;
   margin-top: 8px;
@@ -516,235 +663,17 @@ footer a:focus-visible {
   cursor: pointer;
 }
 
-/* ----- Page Voyage sombre : seule la photo reste en pleine lumière ----- */
-.page-voyage {
-  background: #100c08;
-  color: #d9cdb4;
-}
-
-.page-voyage header,
-.page-voyage footer {
-  background: #100c08;
-  border: none;
-}
-
-.page-voyage header a {
-  color: #d9cdb4;
-}
-
-/* Les logos passent en blanc */
-.page-voyage header img {
-  filter: brightness(0) invert(1);
-}
-
-.page-voyage header a:hover {
-  background: #2a2117;
-}
-
-.page-voyage a:focus-visible,
-.page-voyage button:focus-visible {
-  outline-color: white;
-}
-
-/* Des photos plus grandes : elles suivent la hauteur de l'écran */
-.page-voyage .diapos {
-  max-width: 760px;
-}
-
-.page-voyage .diapo {
-  box-shadow: 0 0 60px rgba(255, 190, 100, 0.25);
-}
-
-.page-voyage .diapo img {
-  aspect-ratio: auto;
-  height: 66vh;
-  min-height: 420px;
-}
-
-/* La liste des miniatures sous la grande photo */
-.miniatures {
+/* La case « me laisser tranquille », discrète en bas de la fenêtre */
+.tranquille {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
-  max-width: 750px;
-  margin: 20px auto 0;
-}
-
-/* Les miniatures sont un peu assombries, sauf celle qu'on regarde */
-.miniature {
-  width: 96px;
-  height: 96px;
-  padding: 0;
-  overflow: hidden;
-  border: 3px solid transparent;
-  border-radius: 10px;
-  background: none;
-  opacity: 0.7;
-  cursor: pointer;
-}
-
-.miniature img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.miniature .cadre-haut {
-  object-position: center 25%;
-}
-
-.miniature .cadre-bas {
-  object-position: center 80%;
-}
-
-.miniature:hover {
-  opacity: 0.9;
-}
-
-.miniature[aria-current="true"] {
-  border-color: #e8a04c;
-  opacity: 1;
-}
-
-/* ----- Page Voyage sans défilement : tout tient dans l'écran ----- */
-
-/* La page fait exactement la hauteur de l'écran */
-.page-voyage {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.page-voyage header {
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
-
-/* Le contenu prend la place entre l'en-tête et le pied de page */
-.page-voyage .voyage {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
-  padding: 8px 12px;
-}
-
-.page-voyage h1 {
-  margin: 0;
-  font-size: 1.8rem;
-}
-
-/* La grande photo prend toute la hauteur qui reste */
-.page-voyage .carrousel {
-  flex: 1;
-  min-height: 0;
-}
-
-.page-voyage .diapos,
-.page-voyage .diapo,
-.page-voyage .diapo img {
-  height: 100%;
-  min-height: 0;
-}
-
-.page-voyage .diapo figcaption {
-  padding-top: 40px;
-}
-
-.page-voyage .fleche img {
-  max-height: 40vh;
-}
-
-/* Les miniatures sur une seule ligne, elles rétrécissent s'il le faut */
-.page-voyage .miniatures {
-  flex-wrap: nowrap;
   gap: 6px;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
+  margin: 12px 0 0;
+  font-size: 0.75rem;
 }
 
-.page-voyage .miniature {
-  flex: 0 1 64px;
-  min-width: 0;
-  height: 64px;
-}
-
-/* Un pied de page sur une seule ligne */
-.page-voyage footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 20px;
-  padding: 4px;
-  font-size: 0.8rem;
-}
-
-.page-voyage footer p {
-  margin: 0;
-}
-
-/* Les crédits ouverts ne prennent qu'une partie de l'écran */
-.page-voyage footer details[open] {
-  flex-basis: 100%;
-  max-height: 30vh;
-  overflow: auto;
-}
-
-/* Sur téléphone : deux lignes de miniatures, plus petites */
-@media (max-width: 700px) {
-  .page-voyage .miniatures {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .page-voyage .miniature {
-    flex: 0 0 calc((100% - 36px) / 7);
-    height: 40px;
-  }
-}
-
-/* Les icônes des conseils */
-.symbole img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-}
-
-@media (max-width: 500px) {
-  .symbole img {
-    width: 48px;
-    height: 48px;
-  }
-}
-
-/* Beaucoup de photos : les miniatures sur deux lignes */
-.page-voyage .miniatures {
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  max-width: 940px;
-}
-
-.page-voyage .miniature {
-  flex: 0 0 50px;
-  height: 42px;
-  border-width: 2px;
-  border-radius: 6px;
-}
-
-/* Sur téléphone, des miniatures encore plus petites */
-@media (max-width: 700px) {
-  .page-voyage .miniature {
-    flex: 0 0 28px;
-    height: 28px;
-  }
-}
-
-/* ----- Chatbot du ranger ----- */
+/* ===== Sam, le ranger : bouton vivant et fenêtre de discussion ===== */
 
 /* Le bouton, c'est Sam lui-même : il reste en bas à droite de l'écran */
 .bouton-ranger {
@@ -752,9 +681,6 @@ footer a:focus-visible {
   right: 12px;
   bottom: 6px;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   padding: 0;
   border: none;
   background: none;
@@ -781,10 +707,24 @@ footer a:focus-visible {
   }
 }
 
-/* La bulle qui dit qu'il faut cliquer */
+/* Sam s'illumine quand on le survole ou qu'on le sélectionne au clavier */
+.bouton-ranger:hover .ranger-flottant,
+.bouton-ranger:focus-visible .ranger-flottant {
+  filter: drop-shadow(0 0 10px rgba(255, 220, 140, 0.95));
+}
+
+.bouton-ranger:focus-visible {
+  outline: 3px solid #ecd9ad;
+  border-radius: 12px;
+}
+
+/* La bulle qui dit qu'il faut cliquer.
+   Elle est placée au-dessus de Sam (position absolute) : quand elle disparaît,
+   le bouton garde la même largeur et Sam ne saute pas sur le côté */
 .bulle-ranger {
-  position: relative;
-  margin-bottom: 8px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
   padding: 5px 12px;
   border: 2px solid #3f5226;
   border-radius: 14px;
@@ -794,20 +734,22 @@ footer a:focus-visible {
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
   animation: flotter 1.6s ease-in-out infinite;
+  /* Les clics passent à travers la bulle : on peut cliquer ce qu'il y a dessous */
+  pointer-events: none;
 }
 
-/* La petite pointe de la bulle, vers Sam */
+/* La petite pointe de la bulle, au-dessus de la tête de Sam */
 .bulle-ranger::after {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: -9px;
+  right: 54px;
+  bottom: -8px;
   width: 12px;
   height: 12px;
   border-right: 2px solid #3f5226;
   border-bottom: 2px solid #3f5226;
   background: #fff8ea;
-  transform: translateX(-50%) rotate(45deg);
+  transform: rotate(45deg);
 }
 
 @keyframes flotter {
@@ -821,20 +763,10 @@ footer a:focus-visible {
   display: none;
 }
 
-/* Sam s'illumine quand on le survole ou qu'on le sélectionne au clavier */
-.bouton-ranger:hover .ranger-flottant,
-.bouton-ranger:focus-visible .ranger-flottant {
-  filter: drop-shadow(0 0 10px rgba(255, 220, 140, 0.95));
-}
-
-.bouton-ranger:focus-visible {
-  outline: 3px solid #ecd9ad;
-  border-radius: 12px;
-}
-
 /* Sam vient de deux planches de poses : poses.png (repos) et poses2.png (le reste).
    Chaque case est affichée en 120 px de côté */
 .ranger-flottant {
+  display: block;
   width: 120px;
   height: 120px;
   background-repeat: no-repeat;
@@ -892,26 +824,16 @@ footer a:focus-visible {
   background-position: -360px -120px;
 }
 
-/* Pour les personnes qui préfèrent moins de mouvement */
-@media (prefers-reduced-motion: reduce) {
-  .bulle-ranger,
-  .bouton-ranger.rebond .ranger-flottant,
-  .diapo.entre-droite,
-  .diapo.entre-gauche {
-    animation: none;
-  }
-}
-
-/* La fenêtre de discussion, au-dessus du bouton */
+/* La fenêtre de discussion, au-dessus de Sam */
 .ranger {
   position: fixed;
   right: 16px;
-  bottom: 150px;
+  bottom: 136px;
   z-index: 10;
   display: flex;
   flex-direction: column;
   width: min(360px, calc(100% - 32px));
-  height: min(480px, calc(100vh - 170px));
+  height: min(480px, calc(100vh - 156px));
   overflow: hidden;
   border: 3px solid #3f5226;
   border-radius: 14px;
@@ -935,6 +857,14 @@ footer a:focus-visible {
   color: white;
 }
 
+.ranger-titre button {
+  border: none;
+  background: none;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
 /* Le personnage et le titre côte à côte */
 .ranger-identite {
   display: flex;
@@ -942,8 +872,7 @@ footer a:focus-visible {
   gap: 8px;
 }
 
-/* Le personnage vient d'une planche de 4 poses (img/ranger/poses.png).
-   On n'affiche qu'une case à la fois : 72 px × 4 = 288 px de large au total */
+/* Sam dans la fenêtre : 4 poses de poses.png, une case de 72 px à la fois */
 .ranger-perso {
   flex-shrink: 0;
   width: 72px;
@@ -969,14 +898,6 @@ footer a:focus-visible {
 
 .pose-montre {
   background-position: -216px 0;
-}
-
-.ranger-titre button {
-  border: none;
-  background: none;
-  color: white;
-  font-size: 1.1rem;
-  cursor: pointer;
 }
 
 /* La liste des messages défile quand elle est longue */
@@ -1040,72 +961,52 @@ footer a:focus-visible {
   font-size: 0.7rem;
 }
 
-/* ----- Animation du carrousel : la nouvelle photo glisse depuis le côté ----- */
-.diapo.entre-droite {
-  animation: entre-droite 0.45s ease-out;
-}
+/* ===== Écrans plus petits ===== */
 
-.diapo.entre-gauche {
-  animation: entre-gauche 0.45s ease-out;
-}
-
-@keyframes entre-droite {
-  from {
-    opacity: 0;
-    transform: translateX(80px);
+/* Écran moyen : les miniatures laissent de la place à Sam des deux côtés (pour rester centrées) */
+@media (max-width: 1180px) {
+  .miniatures {
+    padding: 0 110px;
   }
 }
 
-@keyframes entre-gauche {
-  from {
-    opacity: 0;
-    transform: translateX(-80px);
-  }
-}
-
-/* ----- Crédits en liste ----- */
-.credits {
-  margin: 8px 0 0;
-  padding-left: 20px;
-  text-align: left;
-}
-
-.credits li {
-  margin-bottom: 4px;
-}
-
-/* ----- Vidéo de la page Conseils ----- */
-.video {
-  width: 100%;
-  max-width: 760px;
-  margin: 32px auto 0;
-}
-
-/* La vidéo prend toute la largeur et garde la forme d'un écran */
-.video iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: none;
-  border-radius: 16px;
-}
-
-/* ----- Téléphone : la page Voyage ne doit jamais déborder à droite ----- */
-/* La photo prend la place laissée par les flèches, sans dépasser */
-.page-voyage .diapos {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.page-voyage .diapo img {
-  width: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 500px) {
-  /* Le menu passe sous le choix de langue, centré */
-  .page-voyage header {
+/* Tablette et téléphone */
+@media (max-width: 700px) {
+  header {
     justify-content: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .accueil h1 {
+    font-size: 3rem;
+  }
+
+  .carrousel {
+    gap: 4px;
+  }
+
+  .fleche img {
+    width: 40px;
+    height: auto;
+  }
+
+  .miniature {
+    flex: 0 0 28px;
+    height: 28px;
+  }
+
+  /* Place laissée à droite pour que Sam ne cache pas les miniatures */
+  .miniatures {
+    padding: 0 84px 0 0;
+  }
+}
+
+/* Téléphone */
+@media (max-width: 500px) {
+  header {
     gap: 4px;
   }
 
@@ -1113,28 +1014,56 @@ footer a:focus-visible {
     padding: 4px 6px;
   }
 
-  /* La bulle de Sam est plus courte pour ne pas sortir de l'écran */
+  /* Les parties de gauche et de droite des conseils sont plus étroites */
+  .conseil summary {
+    grid-template-columns: 70px 1fr 50px;
+  }
+
+  .symbole img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .resume strong {
+    font-size: 1.2rem;
+  }
+
+  /* Sam est plus petit pour ne pas cacher les miniatures */
+  .ranger-flottant {
+    zoom: 0.7;
+  }
+
+  /* La bulle va à la ligne pour ne pas sortir de l'écran */
   .bulle-ranger {
+    /* la bulle est plus large que Sam : on lui donne sa propre largeur */
+    width: max-content;
+    max-width: 140px;
     font-size: 0.8rem;
     white-space: normal;
-    max-width: 130px;
     text-align: center;
+  }
+
+  .bulle-ranger::after {
+    right: 36px;
+  }
+
+  .ranger {
+    bottom: 104px;
+    height: min(480px, calc(100vh - 124px));
   }
 }
 
-/* La case « me laisser tranquille », discrète en bas de la fenêtre */
-.tranquille {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 12px 0 0;
-  font-size: 0.75rem;
-}
+/* Pas d'animation pour les personnes qui les ont désactivées */
+@media (prefers-reduced-motion: reduce) {
+  .conseil[open] .detail,
+  .diapo.entre-droite,
+  .diapo.entre-gauche,
+  .bulle-ranger,
+  .bouton-ranger.rebond .ranger-flottant {
+    animation: none;
+  }
 
-/* La case ne prend pas le style du champ e-mail (.newsletter input) */
-.newsletter .tranquille input {
-  width: auto;
-  margin: 0;
-  padding: 0;
+  .bouton-ranger {
+    transition: none;
+  }
 }
