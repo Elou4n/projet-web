@@ -249,8 +249,12 @@ footer a:focus-visible {
   min-height: 0;
 }
 
-/* La photo prend la place laissée par les flèches, sans dépasser */
+/* La photo prend la place laissée par les flèches, sans dépasser.
+   Les photos sont empilées les unes sur les autres, comme un paquet de cartes */
 .diapos {
+  position: relative;
+  /* les cartes restent derrière les flèches */
+  isolation: isolate;
   flex: 1 1 auto;
   width: 100%;
   max-width: 760px;
@@ -259,17 +263,39 @@ footer a:focus-visible {
   min-height: 0;
 }
 
-/* Sert de repère pour placer le texte par-dessus la photo */
+/* Chaque photo est une carte posée au même endroit que les autres.
+   Le JavaScript donne à chaque carte sa place dans le paquet :
+   --x et --y la décalent un peu, --angle la met de travers, comme un vrai paquet,
+   --lumiere assombrit les cartes du fond pour donner de la profondeur.
+   La marge à droite et en bas laisse la place au paquet qui dépasse */
 .diapo {
-  position: relative;
-  height: 100%;
-  min-height: 0;
+  position: absolute;
+  inset: 0 22px 22px 0;
   margin: 0;
   overflow: hidden;
+  border: 4px solid #f3e6c8;
   border-radius: 16px;
+  background: #2a2117;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--angle, 0deg));
+  filter: brightness(var(--lumiere, 1));
+  /* Les cartes glissent doucement d'une place à l'autre */
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* La carte du dessus, celle qu'on regarde, brille un peu */
+.carte-dessus {
   box-shadow: 0 0 60px rgba(255, 190, 100, 0.25);
 }
 
+/* Les cartes déjà vues sont parties en volant vers la gauche */
+.carte-partie {
+  opacity: 0;
+  transform: translate(-120%, -6%) rotate(-14deg);
+  pointer-events: none;
+}
+
+/* La photo remplit toute la carte */
 .diapo img {
   display: block;
   width: 100%;
@@ -317,31 +343,10 @@ footer a:focus-visible {
   font-weight: bold;
 }
 
-/* Animation : la nouvelle photo glisse depuis le côté */
-.diapo.entre-droite {
-  animation: entre-droite 0.45s ease-out;
-}
-
-.diapo.entre-gauche {
-  animation: entre-gauche 0.45s ease-out;
-}
-
-@keyframes entre-droite {
-  from {
-    opacity: 0;
-    transform: translateX(80px);
-  }
-}
-
-@keyframes entre-gauche {
-  from {
-    opacity: 0;
-    transform: translateX(-80px);
-  }
-}
-
 /* Les boutons flèches, sans le style habituel d'un bouton */
 .fleche {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
   padding: 6px;
   border: none;
@@ -360,8 +365,10 @@ footer a:focus-visible {
   transform: scale(1.15);
 }
 
-/* Les miniatures sous la grande photo, sur deux lignes */
+/* Les miniatures sous la grande photo, sur deux lignes, toujours devant le paquet */
 .miniatures {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -686,9 +693,148 @@ footer a:focus-visible {
   background: none;
   color: #3b2a14;
   font-family: inherit;
-  cursor: pointer;
+  cursor: grab;
+  /* Sur téléphone, glisser le doigt sur Sam le déplace au lieu de faire défiler la page */
+  touch-action: none;
   /* sert quand Sam se déplace sur le côté */
   transition: transform 1.6s linear;
+}
+
+/* Sam marche vers la droite (quand il est à gauche de l'écran) */
+.bouton-ranger.decale-droite {
+  transform: translateX(90px);
+}
+
+/* Pendant qu'on le tient, il suit la souris sans retard */
+.bouton-ranger.attrape {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* Il se balance de gauche à droite, comme pendu à la souris */
+.bouton-ranger.attrape .ranger-flottant {
+  transform-origin: 50% 8%;
+  animation: balancer 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes balancer {
+  from {
+    rotate: -14deg;
+  }
+
+  to {
+    rotate: 14deg;
+  }
+}
+
+/* Écrasé par terre : couché, aplati contre le sol */
+.bouton-ranger.ecrase .ranger-flottant {
+  transform-origin: 50% 100%;
+  animation: ecraser 0.4s ease-out forwards;
+}
+
+@keyframes ecraser {
+  0% {
+    transform: scale(1.25, 0.4);
+  }
+
+  60% {
+    transform: scale(0.95, 0.9);
+  }
+
+  100% {
+    transform: scale(1.05, 0.75);
+  }
+}
+
+/* Les deux poses KO (ko.png), couché par terre */
+.f-ko1,
+.f-ko2 {
+  background-image: url("img/ranger/ko.png");
+  background-size: 240px 120px;
+}
+
+.f-ko1 {
+  background-position: 0 0;
+}
+
+.f-ko2 {
+  background-position: -120px 0;
+}
+
+/* Il se relève en rebondissant */
+.bouton-ranger.releve .ranger-flottant {
+  transform-origin: 50% 100%;
+  animation: relever 0.5s ease-out;
+}
+
+@keyframes relever {
+  0% {
+    transform: scale(1.3, 0.4);
+  }
+
+  60% {
+    transform: scale(0.9, 1.15);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* Les oiseaux qui tournent au-dessus de sa tête, cachés le reste du temps */
+.oiseaux {
+  display: none;
+  position: absolute;
+  left: 30%;
+  bottom: 62px;
+}
+
+.bouton-ranger.ecrase .oiseaux {
+  display: block;
+}
+
+.oiseau {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  background: url("img/ranger/oiseau.png") center / contain no-repeat;
+  /* les trois oiseaux font le même tour, décalés d'un tiers */
+  animation: orbite 1.2s linear infinite;
+}
+
+.oiseau:nth-child(2) {
+  animation-delay: -0.4s;
+}
+
+.oiseau:nth-child(3) {
+  animation-delay: -0.8s;
+}
+
+/* Un tour en forme d'ovale : plus petits quand ils passent derrière la tête.
+   L'oiseau regarde à gauche sur l'image : on le retourne quand il vole vers la droite */
+@keyframes orbite {
+  0% {
+    transform: translate(-36px, 0) scale(-0.85, 0.85);
+  }
+
+  25% {
+    transform: translate(0, 9px) scale(-1, 1);
+  }
+
+  50% {
+    transform: translate(36px, 0) scale(0.85);
+  }
+
+  75% {
+    transform: translate(0, -9px) scale(0.6);
+  }
+
+  100% {
+    transform: translate(-36px, 0) scale(-0.85, 0.85);
+  }
 }
 
 /* Sam marche vers la gauche, puis revient */
@@ -758,12 +904,23 @@ footer a:focus-visible {
   }
 }
 
+/* Quand Sam est à gauche de l'écran, la bulle part vers la droite pour rester visible */
+.bouton-ranger.a-gauche .bulle-ranger {
+  right: auto;
+  left: 0;
+}
+
+.bouton-ranger.a-gauche .bulle-ranger::after {
+  right: auto;
+  left: 54px;
+}
+
 /* Une fois la discussion ouverte, la bulle n'est plus utile */
 .bouton-ranger[aria-expanded="true"] .bulle-ranger {
   display: none;
 }
 
-/* Sam vient de trois planches de poses : poses.png (repos), poses2.png et marche.png.
+/* Sam vient de quatre planches de poses : poses.png (repos), poses2.png, marche.png et choc.png.
    Chaque case est affichée en 120 px de côté */
 .ranger-flottant {
   display: block;
@@ -835,6 +992,30 @@ footer a:focus-visible {
 }
 
 .f-pas4 {
+  background-position: -360px 0;
+}
+
+/* Les émotions quand on l'attrape et quand il tombe (choc.png) */
+.f-choc1,
+.f-choc2,
+.f-vertige,
+.f-soulage {
+  background-image: url("img/ranger/choc.png");
+}
+
+.f-choc1 {
+  background-position: 0 0;
+}
+
+.f-choc2 {
+  background-position: -120px 0;
+}
+
+.f-vertige {
+  background-position: -240px 0;
+}
+
+.f-soulage {
   background-position: -360px 0;
 }
 
@@ -1060,6 +1241,14 @@ footer a:focus-visible {
     right: 36px;
   }
 
+  .bouton-ranger.a-gauche .bulle-ranger::after {
+    left: 36px;
+  }
+
+  .oiseaux {
+    bottom: 44px;
+  }
+
   .ranger {
     bottom: 104px;
     height: min(480px, calc(100vh - 124px));
@@ -1069,14 +1258,15 @@ footer a:focus-visible {
 /* Pas d'animation pour les personnes qui les ont désactivées */
 @media (prefers-reduced-motion: reduce) {
   .conseil[open] .detail,
-  .diapo.entre-droite,
-  .diapo.entre-gauche,
   .bulle-ranger,
-  .bouton-ranger.rebond .ranger-flottant {
+  .bouton-ranger.rebond .ranger-flottant,
+  .bouton-ranger.attrape .ranger-flottant,
+  .oiseau {
     animation: none;
   }
 
-  .bouton-ranger {
+  .bouton-ranger,
+  .diapo {
     transition: none;
   }
 }

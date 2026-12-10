@@ -16,44 +16,86 @@ const miniatures = document.querySelectorAll(".miniature");
 // Vrai pendant l'animation : on ignore alors les clics et les touches (anti-spam)
 let enAnimation = false;
 
-// Cache la photo actuelle et montre la nouvelle, avec une animation
-// sens = 1 : la photo arrive de la droite, sens = -1 : de la gauche
-function montrerDiapo(nouveau, sens) {
+// Donne à chaque carte sa place dans le paquet, selon la photo affichée.
+// Les cartes déjà vues sont parties ; les autres forment le paquet, la photo affichée au-dessus.
+function placerCartes() {
+  diapos.forEach(function (diapo, i) {
+    const rang = i - numero; // 0 = dessus du paquet, 1 = juste dessous, etc.
+    diapo.classList.toggle("carte-partie", rang < 0);
+    diapo.classList.toggle("carte-dessus", rang === 0);
+    // Les cartes du dessus passent devant celles du dessous
+    diapo.style.zIndex = rang < 0 ? 200 : 100 - rang;
+    // Chaque carte du paquet dépasse un peu, de plus en plus vers le fond,
+    // et est un peu de travers (toujours le même petit angle pour une carte donnée)
+    const fond = Math.max(rang, 0);
+    const angle = rang <= 0 ? 0 : ((i * 47) % 7 - 3) * 0.45;
+    diapo.style.setProperty("--x", fond * 0.65 + "px");
+    diapo.style.setProperty("--y", fond * 0.65 + "px");
+    diapo.style.setProperty("--angle", angle + "deg");
+    // Plus la carte est au fond, plus elle est sombre
+    diapo.style.setProperty("--lumiere", rang <= 0 ? 1 : Math.max(0.45, 0.9 - fond * 0.015));
+    // Seule la carte du dessus est lue par les lecteurs d'écran et utilisable
+    diapo.inert = rang !== 0;
+  });
+}
+
+// Montre la photo « nouveau ». Les cartes entre l'ancienne et la nouvelle
+// s'envolent (on avance) ou reviennent (on recule), l'une après l'autre.
+// Entre la dernière et la première photo, tout le paquet part ou revient.
+function montrerDiapo(nouveau) {
+  nouveau = (nouveau + diapos.length) % diapos.length; // revient au début après la dernière
   // Pendant l'animation, ou si c'est déjà cette photo, on ne fait rien
   if (enAnimation || nouveau === numero) {
     return;
   }
   enAnimation = true;
-  diapos[numero].hidden = true;
-  miniatures[numero].removeAttribute("aria-current");
-  // Le reste de la division fait revenir au début après la dernière photo
-  numero = (nouveau + diapos.length) % diapos.length;
-  const diapo = diapos[numero];
-  diapo.hidden = false;
-  diapo.classList.add(sens === 1 ? "entre-droite" : "entre-gauche");
+  const ancien = numero;
+  numero = nouveau;
+
+  // Les cartes qui changent de côté reçoivent un petit retard chacune
+  const premiere = Math.min(ancien, nouveau);
+  const derniere = Math.max(ancien, nouveau);
+  const nombre = derniere - premiere;
+  const ecart = Math.min(60, 500 / nombre); // au plus une demi-seconde de décalage en tout
+  diapos.forEach(function (diapo, i) {
+    if (i >= premiere && i < derniere) {
+      // en avançant, la plus proche part d'abord ; en reculant, la plus proche revient d'abord
+      const rang = nouveau > ancien ? i - premiere : derniere - 1 - i;
+      diapo.style.transitionDelay = rang * ecart + "ms";
+    }
+  });
+  placerCartes();
+
+  miniatures[ancien].removeAttribute("aria-current");
   miniatures[numero].setAttribute("aria-current", "true");
-  // Quand l'animation (0,45 s) est finie, on la retire et on débloque
+
+  // Quand toutes les cartes sont arrivées, on enlève les retards et on débloque
   setTimeout(function () {
-    diapo.classList.remove("entre-droite", "entre-gauche");
+    diapos.forEach(function (diapo) {
+      diapo.style.transitionDelay = "";
+    });
     enAnimation = false;
-  }, 450);
+  }, 500 + (nombre - 1) * ecart);
 }
+
+// Au chargement : on range le paquet
+placerCartes();
 
 // Un clic sur une miniature affiche la photo qui a le même numéro
 miniatures.forEach(function (miniature, i) {
   miniature.addEventListener("click", function () {
-    montrerDiapo(i, i > numero ? 1 : -1);
+    montrerDiapo(i);
   });
 });
 
 // Ce code ne s'exécute que sur les pages qui ont un carrousel
 if (diapos.length > 0) {
   precedent.addEventListener("click", function () {
-    montrerDiapo(numero - 1, -1);
+    montrerDiapo(numero - 1);
   });
 
   suivant.addEventListener("click", function () {
-    montrerDiapo(numero + 1, 1);
+    montrerDiapo(numero + 1);
   });
 
   // Les flèches du clavier marchent aussi
@@ -64,10 +106,10 @@ if (diapos.length > 0) {
       return;
     }
     if (event.key === "ArrowLeft") {
-      montrerDiapo(numero - 1, -1);
+      montrerDiapo(numero - 1);
     }
     if (event.key === "ArrowRight") {
-      montrerDiapo(numero + 1, 1);
+      montrerDiapo(numero + 1);
     }
   });
 }
@@ -311,9 +353,12 @@ function pause(ms) {
   });
 }
 
-// Sam n'a le droit de bouger que si la discussion est fermée
+// Vrai pendant qu'on tient Sam avec la souris, ou pendant qu'il tombe
+let attrape = false;
+
+// Sam n'a le droit de bouger tout seul que si la discussion est fermée et qu'on ne le tient pas
 function peutBouger() {
-  return ranger.hidden;
+  return ranger.hidden && !attrape;
 }
 
 // Il alterne deux poses pendant une durée donnée
@@ -332,17 +377,26 @@ async function danser() {
 
 async function marcher() {
   const pas = ["pas1", "pas2", "pas3", "pas4"];
-  // Il part vers la gauche : on le retourne pour qu'il regarde où il va
-  boutonRanger.classList.add("decale", "vers-gauche");
+  // S'il est à gauche de l'écran, il part vers la droite (sinon il sortirait de l'écran)
+  const versDroite = boutonRanger.classList.contains("a-gauche");
+  const decalage = versDroite ? "decale-droite" : "decale";
+  // À l'aller, il regarde où il va : retourné en miroir s'il va à gauche
+  boutonRanger.classList.add(decalage);
+  boutonRanger.classList.toggle("vers-gauche", !versDroite);
   await alterner(pas, 200, 8);
+  if (!peutBouger()) {
+    return;
+  }
   // Il s'arrête, se tourne vers nous et réfléchit
   boutonRanger.classList.remove("vers-gauche");
-  if (peutBouger()) {
-    poseFlottant("pense");
-    await pause(1500);
+  poseFlottant("pense");
+  await pause(1500);
+  if (!peutBouger()) {
+    return;
   }
-  // Il revient vers la droite, sans miroir : il regarde à droite
-  boutonRanger.classList.remove("decale");
+  // Au retour, il regarde dans l'autre sens
+  boutonRanger.classList.remove(decalage);
+  boutonRanger.classList.toggle("vers-gauche", versDroite);
   await alterner(pas, 200, 8);
 }
 
@@ -357,8 +411,11 @@ async function vivre() {
     await pause(5000 + Math.random() * 4000);
     if (peutBouger() && !document.hidden) {
       await actions[Math.floor(Math.random() * actions.length)]();
-      boutonRanger.classList.remove("decale", "rebond", "vers-gauche");
-      poseFlottant("repos");
+      // Si on l'a attrapé pendant son action, c'est la chute qui gère ses poses
+      if (!attrape) {
+        boutonRanger.classList.remove("decale", "decale-droite", "rebond", "vers-gauche");
+        poseFlottant("repos");
+      }
     }
   }
 }
@@ -368,13 +425,274 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   vivre();
 }
 
+// ----- On peut attraper Sam avec la souris (ou le doigt) -----
+const bulleSam = document.querySelector(".bulle-ranger");
+const texteBulle = bulleSam.textContent;
+let depart = null; // où on a appuyé sur Sam
+let glisse = false; // vrai si on l'a vraiment déplacé (et pas juste cliqué)
+let ancienX = 0;
+let minuteurChoc;
+// Les dernières positions de la souris, pour calculer la vitesse au moment du lâcher
+let traces = [];
+// Vrai pendant que Sam vole après avoir été lancé
+let enVol = false;
+// Change à chaque nouvelle chute : une ancienne chute (KO, relevé) s'arrête alors d'elle-même
+let sequence = 0;
+
+// Arrête tout ce que fait Sam (vol, KO, relevé) pour qu'on puisse le reprendre
+function arreterChute() {
+  sequence = sequence + 1;
+  enVol = false;
+  clearInterval(minuteurChoc);
+  boutonRanger.classList.remove("ecrase", "releve", "attrape");
+  boutonRanger.style.rotate = "";
+}
+
+// La fenêtre de discussion s'ouvre toujours au-dessus de Sam, sans sortir de l'écran
+function placerFenetre() {
+  if (ranger.hidden) {
+    return;
+  }
+  const sam = boutonRanger.getBoundingClientRect();
+  const largeur = ranger.offsetWidth;
+  // centrée au-dessus de lui
+  let gauche = sam.left + sam.width / 2 - largeur / 2;
+  gauche = Math.min(Math.max(8, gauche), window.innerWidth - largeur - 8);
+  // aussi haute que la place au-dessus de lui le permet (480 px au plus)
+  const hauteur = Math.min(480, Math.max(220, sam.top - 18));
+  let haut = sam.top - hauteur - 10;
+  haut = Math.max(8, haut);
+  ranger.style.left = gauche + "px";
+  ranger.style.top = haut + "px";
+  ranger.style.height = hauteur + "px";
+  ranger.style.right = "auto";
+  ranger.style.bottom = "auto";
+}
+
+// Place Sam (son coin en haut à gauche) sans qu'il sorte de l'écran
+function placerSam(x, y) {
+  const largeur = boutonRanger.offsetWidth;
+  const hauteur = boutonRanger.offsetHeight;
+  x = Math.min(Math.max(0, x), window.innerWidth - largeur);
+  y = Math.min(Math.max(0, y), window.innerHeight - hauteur);
+  boutonRanger.style.left = x + "px";
+  boutonRanger.style.top = y + "px";
+  boutonRanger.style.right = "auto";
+  boutonRanger.style.bottom = "auto";
+  // À gauche de l'écran, sa bulle passe de l'autre côté pour rester visible
+  boutonRanger.classList.toggle("a-gauche", x + largeur / 2 < window.innerWidth / 2);
+  // Si la discussion est ouverte, elle le suit
+  placerFenetre();
+}
+
+// La hauteur du sol : tout en bas de l'écran
+function hauteurSol() {
+  return window.innerHeight - boutonRanger.offsetHeight - 6;
+}
+
+boutonRanger.addEventListener("pointerdown", function (event) {
+  // seulement le bouton gauche de la souris (ou un doigt)
+  if (event.button !== 0) {
+    return;
+  }
+  // On peut le rattraper à tout moment : en plein vol, KO ou en train de se relever
+  if (attrape) {
+    arreterChute();
+    attrape = false;
+    poseFlottant("repos");
+  }
+  const cadre = boutonRanger.getBoundingClientRect();
+  depart = { x: event.clientX, y: event.clientY, dx: event.clientX - cadre.left, dy: event.clientY - cadre.top };
+  glisse = false;
+  ancienX = event.clientX;
+  traces = [];
+  // Sam continue de suivre la souris même si elle sort de lui
+  boutonRanger.setPointerCapture(event.pointerId);
+});
+
+// On l'attrape : il panique, se balance, et la bulle crie
+function attraper() {
+  glisse = true;
+  attrape = true;
+  boutonRanger.classList.remove("decale", "decale-droite", "rebond", "vers-gauche", "ecrase", "releve");
+  boutonRanger.classList.add("attrape");
+  bulleSam.textContent = anglais ? "Put me down!" : "Lâche-moi !";
+  clearTimeout(minuteurFlottant);
+  let image = 0;
+  poseFlottant("choc1");
+  minuteurChoc = setInterval(function () {
+    image = image + 1;
+    poseFlottant(image % 2 === 0 ? "choc1" : "choc2");
+  }, 180);
+}
+
+boutonRanger.addEventListener("pointermove", function (event) {
+  if (!depart) {
+    return;
+  }
+  // Un tout petit mouvement compte encore comme un clic
+  if (!glisse && Math.hypot(event.clientX - depart.x, event.clientY - depart.y) < 6) {
+    return;
+  }
+  if (!glisse) {
+    attraper();
+  }
+  placerSam(event.clientX - depart.dx, event.clientY - depart.dy);
+  // On garde les positions des 100 dernières millisecondes
+  traces.push({ x: event.clientX, y: event.clientY, t: event.timeStamp });
+  traces = traces.filter(function (trace) {
+    return event.timeStamp - trace.t < 100;
+  });
+  // Il penche dans le sens où on le tire, plus ou moins selon la vitesse
+  const vitesse = event.clientX - ancienX;
+  ancienX = event.clientX;
+  boutonRanger.style.rotate = Math.max(-25, Math.min(25, -vitesse * 1.5)) + "deg";
+});
+
+// On le lâche : il tombe jusqu'en bas de l'écran
+function lacher() {
+  depart = null;
+  if (!glisse) {
+    // C'était un simple clic : il ouvre la discussion.
+    // S'il était en l'air (rattrapé en plein vol), il retombe quand même
+    const y = parseFloat(boutonRanger.style.top);
+    if (boutonRanger.style.top !== "" && y < hauteurSol() - 1) {
+      attrape = true;
+      lancer(0, 0);
+    }
+    return;
+  }
+  clearInterval(minuteurChoc);
+  boutonRanger.classList.remove("attrape");
+  boutonRanger.style.rotate = "";
+  poseFlottant("choc2");
+  // La vitesse de la souris juste avant le lâcher (en pixels par image, environ 16 ms)
+  let vx = 0;
+  let vy = 0;
+  if (traces.length >= 2) {
+    const premiere = traces[0];
+    const derniere = traces[traces.length - 1];
+    const duree = Math.max(derniere.t - premiere.t, 1);
+    vx = ((derniere.x - premiere.x) / duree) * 16;
+    vy = ((derniere.y - premiere.y) / duree) * 16;
+  }
+  // On limite la force, pour qu'il ne parte pas trop vite
+  vx = Math.max(-40, Math.min(40, vx));
+  vy = Math.max(-40, Math.min(40, vy));
+  lancer(vx, vy);
+}
+
+boutonRanger.addEventListener("pointerup", lacher);
+boutonRanger.addEventListener("pointercancel", lacher);
+
+// Le vol : Sam garde l'élan donné par la souris, la gravité le tire vers le bas,
+// il rebondit sur les bords de l'écran et tourne sur lui-même pendant qu'il vole
+function lancer(vx, vy) {
+  let x = parseFloat(boutonRanger.style.left);
+  let y = parseFloat(boutonRanger.style.top);
+  let angle = 0;
+  const maxX = window.innerWidth - boutonRanger.offsetWidth;
+  enVol = true;
+  function image() {
+    // On l'a rattrapé : le vol s'arrête
+    if (!enVol) {
+      return;
+    }
+    vy = vy + 1.2; // la gravité
+    vx = vx * 0.99; // l'air le freine un peu
+    x = x + vx;
+    y = y + vy;
+    // Rebond sur les murs de gauche et de droite, et sur le plafond
+    if (x < 0) {
+      x = 0;
+      vx = -vx * 0.6;
+    }
+    if (x > maxX) {
+      x = maxX;
+      vx = -vx * 0.6;
+    }
+    if (y < 0) {
+      y = 0;
+      vy = -vy * 0.5;
+    }
+    // Il tourne dans le sens où il part
+    angle = angle + vx * 2;
+    boutonRanger.style.rotate = angle + "deg";
+    if (y >= hauteurSol()) {
+      // Il touche le sol
+      enVol = false;
+      boutonRanger.style.rotate = "";
+      placerSam(x, hauteurSol());
+      ecraser();
+    } else {
+      placerSam(x, y);
+      requestAnimationFrame(image);
+    }
+  }
+  requestAnimationFrame(image);
+}
+
+// Il s'écrase couché par terre, KO, la jambe pliée qui tremble, les oiseaux tournent ;
+// puis il se relève étourdi et soulagé
+async function ecraser() {
+  const maSequence = ++sequence;
+  // Après chaque attente : si on l'a repris entre-temps, cette chute s'arrête
+  const interrompu = function () {
+    return maSequence !== sequence;
+  };
+  boutonRanger.classList.add("ecrase");
+  bulleSam.textContent = texteBulle;
+  // On retient seulement où il est tombé, pour le retrouver sur les autres pages
+  sessionStorage.setItem("samX", parseFloat(boutonRanger.style.left));
+  // Sa jambe pliée tremble : on alterne les deux poses KO
+  for (let i = 0; i < 8; i++) {
+    poseFlottant(i % 2 === 0 ? "ko2" : "ko1");
+    await pause(i % 2 === 0 ? 350 : 150);
+    if (interrompu()) {
+      return;
+    }
+  }
+  boutonRanger.classList.remove("ecrase");
+  boutonRanger.classList.add("releve");
+  poseFlottant("vertige");
+  await pause(1200);
+  if (interrompu()) {
+    return;
+  }
+  boutonRanger.classList.remove("releve");
+  poseFlottant("soulage");
+  await pause(1200);
+  if (interrompu()) {
+    return;
+  }
+  poseFlottant("repos");
+  attrape = false;
+}
+
+// Sur une autre page, Sam revient là où il est tombé
+const samX = sessionStorage.getItem("samX");
+if (samX !== null) {
+  placerSam(Number(samX), hauteurSol());
+}
+
+// Si la fenêtre change de taille, Sam reste posé sur le sol, dans l'écran
+window.addEventListener("resize", function () {
+  if (boutonRanger.style.left !== "" && !attrape) {
+    placerSam(parseFloat(boutonRanger.style.left), hauteurSol());
+  }
+  placerFenetre();
+});
+
 // Ouvre ou ferme la fenêtre
 function afficherRanger(ouvert) {
   ranger.hidden = !ouvert;
   boutonRanger.setAttribute("aria-expanded", ouvert);
+  placerFenetre();
   if (ouvert) {
-    boutonRanger.classList.remove("decale", "rebond", "vers-gauche");
-    poseFlottant("repos");
+    boutonRanger.classList.remove("decale", "decale-droite", "rebond", "vers-gauche");
+    if (!attrape) {
+      poseFlottant("repos");
+    }
     changerPose("salut", 2500); // Sam salue quand on ouvre la fenêtre
     champQuestion.focus();
   } else {
@@ -383,6 +701,11 @@ function afficherRanger(ouvert) {
 }
 
 boutonRanger.addEventListener("click", function () {
+  // Après l'avoir déplacé, le relâchement ne doit pas ouvrir la discussion
+  if (glisse) {
+    glisse = false;
+    return;
+  }
   afficherRanger(ranger.hidden);
 });
 
