@@ -19,7 +19,8 @@ let enAnimation = false;
 // Cache la photo actuelle et montre la nouvelle, avec une animation
 // sens = 1 : la photo arrive de la droite, sens = -1 : de la gauche
 function montrerDiapo(nouveau, sens) {
-  if (enAnimation) {
+  // Pendant l'animation, ou si c'est déjà cette photo, on ne fait rien
+  if (enAnimation || nouveau === numero) {
     return;
   }
   enAnimation = true;
@@ -57,8 +58,9 @@ if (diapos.length > 0) {
 
   // Les flèches du clavier marchent aussi
   document.addEventListener("keydown", function (event) {
-    // Dans un champ de texte, les flèches servent à déplacer le curseur
-    if (event.target.tagName === "INPUT") {
+    // Dans un champ de texte, les flèches servent à déplacer le curseur.
+    // Et quand la newsletter est ouverte, la photo derrière ne doit pas bouger
+    if (event.target.tagName === "INPUT" || document.querySelector("#newsletter").open) {
       return;
     }
     if (event.key === "ArrowLeft") {
@@ -109,10 +111,35 @@ function ouvrirNewsletter() {
   revelation.hidden = true;
   caseTranquille.checked = false;
   popup.showModal();
+  lancerVoix();
 }
 
-// Fermée avec la touche Échap : la case compte aussi
-popup.addEventListener("close", appliquerCase);
+// La voix qui répète « Mettez votre e-mail ! » en boucle (générée avec MiniChat)
+const voix = new Audio(document.documentElement.lang === "en" ? "audio/enter-email.mp3" : "audio/mettez-email.mp3");
+voix.loop = true;
+
+// Le navigateur n'autorise le son qu'après un clic de la personne sur le site.
+// play() échoue donc avant le premier clic : on ignore simplement l'erreur.
+function lancerVoix() {
+  // Seulement tant que le formulaire est affiché (pas pendant la révélation)
+  if (popup.open && !formulaire.hidden) {
+    voix.play().catch(function () {});
+  }
+}
+
+function couperVoix() {
+  voix.pause();
+  voix.currentTime = 0;
+}
+
+// Si la fenêtre s'est ouverte avant tout clic, la voix démarre au premier clic sur le site
+document.addEventListener("click", lancerVoix);
+
+// Fermée (bouton ou touche Échap) : la voix s'arrête et la case compte
+popup.addEventListener("close", function () {
+  couperVoix();
+  appliquerCase();
+});
 
 // Moment 1 : 5 secondes après l'arrivée, en pleine lecture
 setTimeout(ouvrirNewsletter, 5000);
@@ -152,11 +179,13 @@ formulaire.addEventListener("submit", function (event) {
   formulaire.reset(); // efface l'adresse tapée
   // Après une adresse (vraie ou fausse) : 2 min 30 de pause, puis elle revient
   laisserTranquille(150 * 1000);
+  couperVoix(); // un des boutons a été cliqué : la voix s'arrête
   formulaire.hidden = true;
   revelation.hidden = false;
 });
 
 // Les deux boutons qui ferment la fenêtre
+// (l'événement « close » ci-dessus coupe la voix et applique la case)
 document.querySelector("#newsletter-refus").addEventListener("click", function () {
   appliquerCase();
   popup.close();
@@ -247,6 +276,7 @@ function changerPose(pose, retour) {
 
 // ----- Sam, le bouton vivant (12 poses au total) -----
 const flottant = document.querySelector("#ranger-flottant");
+let minuteurFlottant;
 
 function poseFlottant(nom) {
   flottant.className = "ranger-flottant f-" + nom;
@@ -331,6 +361,13 @@ document.querySelector("#ranger-fermer").addEventListener("click", function () {
   afficherRanger(false);
 });
 
+// La touche Échap ferme aussi la discussion
+ranger.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    afficherRanger(false);
+  }
+});
+
 // Ajoute une bulle de message dans la fenêtre
 function ajouterMessage(texte, classe) {
   const bulle = document.createElement("p");
@@ -383,14 +420,15 @@ rangerForm.addEventListener("submit", async function (event) {
   try {
     bulle.textContent = await demanderIA();
     conversation.push({ role: "assistant", content: bulle.textContent });
-  } catch (erreur) {
+  } catch {
     bulle.textContent = reponseDeSecours(question);
     conversation.pop();
   }
   rangerForm.querySelector("button").disabled = false;
   changerPose("montre", 3000); // Sam montre sa réponse, puis revient au repos
   poseFlottant("montre");
-  setTimeout(function () {
+  clearTimeout(minuteurFlottant);
+  minuteurFlottant = setTimeout(function () {
     poseFlottant("repos");
   }, 3000);
   listeMessages.scrollTop = listeMessages.scrollHeight;
