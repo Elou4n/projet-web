@@ -10,13 +10,25 @@ const suivant = document.querySelector("#suivant");
 // Numéro de la photo affichée (la première porte le numéro 0)
 let numero = 0;
 
+// Les petites photos sous le carrousel
+const miniatures = document.querySelectorAll(".miniature");
+
 // Cache la photo actuelle et montre la nouvelle
 function montrerDiapo(nouveau) {
   diapos[numero].hidden = true;
+  miniatures[numero].removeAttribute("aria-current");
   // Le reste de la division fait revenir au début après la dernière photo
   numero = (nouveau + diapos.length) % diapos.length;
   diapos[numero].hidden = false;
+  miniatures[numero].setAttribute("aria-current", "true");
 }
+
+// Un clic sur une miniature affiche la photo qui a le même numéro
+miniatures.forEach(function (miniature, i) {
+  miniature.addEventListener("click", function () {
+    montrerDiapo(i);
+  });
+});
 
 // Ce code ne s'exécute que sur les pages qui ont un carrousel
 if (diapos.length > 0) {

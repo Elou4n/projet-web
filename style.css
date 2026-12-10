@@ -461,3 +461,50 @@ footer a:focus-visible {
   height: 75vh;
   min-height: 420px;
 }
+
+/* La liste des miniatures sous la grande photo */
+.miniatures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 24px auto 0;
+}
+
+/* Les miniatures sont assombries, sauf celle qu'on regarde */
+.miniature {
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: none;
+  opacity: 0.45;
+  cursor: pointer;
+}
+
+.miniature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.miniature .cadre-haut {
+  object-position: center 25%;
+}
+
+.miniature .cadre-bas {
+  object-position: center 80%;
+}
+
+.miniature:hover {
+  opacity: 0.8;
+}
+
+.miniature[aria-current="true"] {
+  border-color: #e8a04c;
+  opacity: 1;
+}
