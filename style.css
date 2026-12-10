@@ -468,7 +468,7 @@ footer a:focus-visible {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  max-width: 960px;
+  max-width: 750px;
   margin: 20px auto 0;
 }
 
