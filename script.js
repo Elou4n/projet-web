@@ -114,7 +114,10 @@ document.querySelector("#newsletter-fermer").addEventListener("click", function 
 // Elle est écrite directement dans le HTML de chaque page (balise <script> juste avant celle-ci).
 // Elle est limitée (quota par semaine) et devra être supprimée après le projet.
 const CLE_API = window.CLE_API_MINICHAT;
-const ADRESSE_API = "https://e.dinatox.ch/api/v1/chat";
+const ADRESSE_MINICHAT = "https://e.dinatox.ch/api/v1/chat";
+// MiniChat ne nous autorise pas encore (CORS). En attendant, on passe par un
+// service public qui relaie la requête : corsproxy.io.
+const ADRESSE_API = "https://corsproxy.io/?url=" + encodeURIComponent(ADRESSE_MINICHAT);
 
 // La langue de la page : "fr" ou "en"
 const anglais = document.documentElement.lang === "en";
