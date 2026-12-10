@@ -217,74 +217,173 @@ h1 {
 .conseils {
   flex: 1;
   width: 100%;
-  max-width: 900px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 32px 24px;
 }
 
-/* Les cartes sur deux colonnes, ou une seule sur téléphone */
+/* Une seule colonne de grandes cases */
 .liste-conseils {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  align-items: start;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .conseil {
   overflow: hidden;
-  border: 2px solid #a8480c;
-  border-radius: 12px;
+  border: 3px solid #3b2a14;
+  border-radius: 14px;
   background: #ecd9ad;
+  transition: box-shadow 0.3s;
 }
 
-/* La ligne cliquable : symbole, titre, puis petit triangle à droite */
+.conseil:hover,
+.conseil[open] {
+  box-shadow: 0 10px 24px rgba(59, 42, 20, 0.25);
+}
+
+/* Les trois parties de la case, comme sur la maquette : symbole, texte, triangle */
 .conseil summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  font-weight: bold;
+  display: grid;
+  grid-template-columns: 110px 1fr 80px;
+  min-height: 120px;
   cursor: pointer;
+  /* Enlève le triangle habituel du navigateur */
+  list-style: none;
 }
 
-.conseil summary::after {
-  content: "▶";
-  margin-left: auto;
-  color: #a8480c;
+.conseil summary::-webkit-details-marker {
+  display: none;
 }
 
-/* Le triangle pointe vers le bas quand la carte est ouverte */
-.conseil[open] summary::after {
-  content: "▼";
+/* Le symbole et le triangle sont centrés dans leur partie */
+.symbole,
+.triangle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+/* Le symbole, avec un trait à sa droite */
 .symbole {
+  border-right: 3px solid #3b2a14;
+  font-size: 3rem;
+}
+
+/* Le titre et la petite phrase au milieu */
+.resume {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 20px;
+}
+
+.resume strong {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+/* Le triangle, avec un trait à sa gauche */
+.triangle {
+  border-left: 3px solid #3b2a14;
+  color: #a8480c;
   font-size: 1.8rem;
 }
 
-.conseil p {
-  margin: 0;
-  padding: 0 14px 14px;
+/* Le triangle pivote vers le bas quand la case est ouverte */
+.fleche-ouverture {
+  display: inline-block;
+  transition: transform 0.3s;
 }
 
-.conseil img {
-  display: block;
+.conseil[open] .fleche-ouverture {
+  transform: rotate(90deg);
+}
+
+.conseil[open] .triangle {
+  background: #a8480c;
+  color: white;
+}
+
+/* La partie « en dire plus » : le texte et l'image à droite */
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  border-top: 3px solid #3b2a14;
+  background: #fff8ea;
+}
+
+.detail p {
+  flex: 1 1 220px;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.detail img {
+  flex: 1 1 260px;
   width: 100%;
-  height: 200px;
+  height: 260px;
+  border-radius: 10px;
   object-fit: cover;
 }
 
-.conseil .cadre-bas {
+.detail .cadre-bas {
   object-position: center 74%;
 }
 
-.conseil .cadre-haut {
+.detail .cadre-haut {
   object-position: center 30%;
+}
+
+/* Animation : la case s'agrandit petit à petit à l'ouverture */
+.conseil[open] .detail {
+  overflow: hidden;
+  animation: deplier 0.6s ease;
+}
+
+@keyframes deplier {
+  from {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+  }
+
+  to {
+    max-height: 700px;
+    opacity: 1;
+  }
+}
+
+/* Pas d'animation pour les personnes qui les ont désactivées */
+@media (prefers-reduced-motion: reduce) {
+  .conseil[open] .detail {
+    animation: none;
+  }
+}
+
+/* Sur téléphone, les parties de gauche et de droite sont plus étroites */
+@media (max-width: 500px) {
+  .conseil summary {
+    grid-template-columns: 70px 1fr 50px;
+  }
+
+  .symbole {
+    font-size: 2rem;
+  }
+
+  .resume strong {
+    font-size: 1.2rem;
+  }
 }
 
 .conseil summary:focus-visible {
   outline: 3px solid #1f5c2e;
-  outline-offset: -3px;
+  outline-offset: -6px;
 }
 
 /* Le bouton « Regarder » */
