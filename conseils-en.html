@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Fits the page to the width of a phone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Text shown in the browser tab -->
+  <title>South Africa · Tips</title>
+  <!-- Same style sheet and script as the French page -->
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
+</head>
+<body>
+  <!-- Header: language and menu -->
+  <header>
+    <!-- Top left: link to the French version -->
+    <a class="langue" href="conseils.html">
+      <img src="img/globe.svg" alt="" width="24" height="24">
+      EN / FR
+    </a>
+
+    <!-- Menu shared by all pages (empty alt: the text is enough) -->
+    <nav>
+      <a href="index-en.html"><img src="img/accueil.svg" alt="" width="24" height="24"> Home</a>
+      <a href="voyage-en.html"><img src="img/voyage.svg" alt="" width="24" height="24"> Trip</a>
+      <a href="conseils-en.html"><img src="img/conseils.svg" alt="" width="24" height="24"> Tips</a>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main class="conseils">
+    <h1>All the tips</h1>
+
+    <!-- Each card opens when you click on it -->
+    <div class="liste-conseils">
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">🚙</span> On safari, stay in the car</summary>
+        <p>These are wild animals. Do not get out of the vehicle, even for a photo, except where it is allowed.</p>
+        <img src="img/photos/rhinoceros.jpg" alt="A rhino walking through the bush">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">🛣️</span> Drive on the left</summary>
+        <p>In South Africa, cars drive on the left. Take care at junctions, and watch for animals on the road.</p>
+        <img src="img/photos/zebres-piste.jpg" alt="Zebras crossing a dirt road">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">☀️</span> Winter is May to August</summary>
+        <p>The seasons are the opposite of Europe. In Kruger Park, winter is dry and the days stay mild.</p>
+        <img src="img/photos/canyon.jpg" alt="A large canyon under a blue sky">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">🦟</span> Watch out for malaria</summary>
+        <p>Some areas, such as Kruger Park, carry a risk, mostly from November to May. Talk to a doctor before you leave.</p>
+        <img src="img/photos/zebres-point-eau.jpg" alt="Two zebras drinking at the edge of the water">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">💰</span> The currency is the rand</summary>
+        <p>You pay in South African rand. Check the exchange rate before you go to avoid surprises.</p>
+        <img src="img/photos/fresque-constitution.jpg" alt="A colourful mural with the South African flag">
+      </details>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Elouan Klein · 3MOCINF1 · Gymnase du Bugnon</p>
+
+    <!-- Credits: the list opens when you click on the title -->
+    <details>
+      <summary>Credits and sources</summary>
+      <p>Images: icons (globe, house, plane, speech bubble, arrows) drawn in SVG with the Claude AI.</p>
+      <p>Photos: taken in South Africa in 2024.</p>
+      <p>Fonts: Georgia and Trebuchet MS, fonts already installed on the computer.</p>
+      <p>Facts about Johannesburg: <a href="https://en.wikipedia.org/wiki/Johannesburg">Wikipedia, "Johannesburg"</a>, accessed on 10 December 2026.</p>
+      <p>Tips: Wikivoyage (<a href="https://en.wikivoyage.org/wiki/South_Africa">South Africa</a>, <a href="https://en.wikivoyage.org/wiki/Kruger_National_Park">Kruger National Park</a>, <a href="https://en.wikivoyage.org/wiki/Driving_in_South_Africa">Driving in South Africa</a>), accessed on 10 December 2026.</p>
+      <p>Code and texts made with the help of the Claude AI.</p>
+    </details>
+  </footer>
+</body>
+</html>

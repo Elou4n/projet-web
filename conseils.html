@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Adapte la page à la largeur du téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Texte affiché dans l'onglet du navigateur -->
+  <title>Afrique du Sud · Conseils</title>
+  <!-- Feuille de style et script du site -->
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
+</head>
+<body>
+  <!-- En-tête : langue et menu -->
+  <header>
+    <!-- En haut à gauche : lien vers la version anglaise -->
+    <a class="langue" href="conseils-en.html">
+      <img src="img/globe.svg" alt="" width="24" height="24">
+      FR / EN
+    </a>
+
+    <!-- Menu commun à toutes les pages (alt vide : le texte suffit) -->
+    <nav>
+      <a href="index.html"><img src="img/accueil.svg" alt="" width="24" height="24"> Accueil</a>
+      <a href="voyage.html"><img src="img/voyage.svg" alt="" width="24" height="24"> Voyage</a>
+      <a href="conseils.html"><img src="img/conseils.svg" alt="" width="24" height="24"> Conseils</a>
+    </nav>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="conseils">
+    <h1>Tous les conseils</h1>
+
+    <!-- Chaque carte s'ouvre quand on clique dessus -->
+    <div class="liste-conseils">
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">🚙</span> En safari, reste dans la voiture</summary>
+        <p>Les animaux sont sauvages. Ne sors pas du véhicule, même pour une photo, sauf aux endroits où c'est autorisé.</p>
+        <img src="img/photos/rhinoceros.jpg" alt="Un rhinocéros marche dans la brousse">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">🛣️</span> On roule à gauche</summary>
+        <p>En Afrique du Sud, les voitures roulent à gauche. Fais bien attention aux carrefours, et aux animaux sur la route.</p>
+        <img src="img/photos/zebres-piste.jpg" alt="Des zèbres traversent une piste de terre">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">☀️</span> L'hiver, c'est de mai à août</summary>
+        <p>Les saisons sont inversées par rapport à la Suisse. Dans le parc Kruger, l'hiver est sec et les journées restent douces.</p>
+        <img src="img/photos/canyon.jpg" alt="Un grand canyon sous un ciel bleu">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">🦟</span> Attention à la malaria</summary>
+        <p>Certaines régions, comme le parc Kruger, sont des zones à risque, surtout de novembre à mai. Parles-en à un médecin avant de partir.</p>
+        <img src="img/photos/zebres-point-eau.jpg" alt="Deux zèbres boivent au bord de l'eau">
+      </details>
+      <details class="conseil">
+        <summary><span class="symbole" aria-hidden="true">💰</span> La monnaie est le rand</summary>
+        <p>On paie en rands sud-africains. Regarde le taux de change avant le départ pour ne pas avoir de surprise.</p>
+        <img src="img/photos/fresque-constitution.jpg" alt="Une fresque colorée avec le drapeau sud-africain">
+      </details>
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>Elouan Klein · 3MOCINF1 · Gymnase du Bugnon</p>
+
+    <!-- Crédits : la liste s'ouvre quand on clique sur le titre -->
+    <details>
+      <summary>Crédits et sources</summary>
+      <p>Images : logos (globe, maison, avion, bulle, flèches) dessinés en SVG avec l'IA Claude.</p>
+      <p>Photos : prises en Afrique du Sud en 2024.</p>
+      <p>Polices : Georgia et Trebuchet MS, des polices déjà installées sur l'ordinateur.</p>
+      <p>Faits sur Johannesburg : <a href="https://fr.wikipedia.org/wiki/Johannesbourg">Wikipédia, « Johannesbourg »</a>, consulté le 10 décembre 2026.</p>
+      <p>Conseils : Wikivoyage (<a href="https://en.wikivoyage.org/wiki/South_Africa">South Africa</a>, <a href="https://en.wikivoyage.org/wiki/Kruger_National_Park">Kruger National Park</a>, <a href="https://en.wikivoyage.org/wiki/Driving_in_South_Africa">Driving in South Africa</a>), consulté le 10 décembre 2026.</p>
+      <p>Code et textes réalisés avec l'aide de l'IA Claude.</p>
+    </details>
+  </footer>
+</body>
+</html>
