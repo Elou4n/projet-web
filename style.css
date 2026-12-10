@@ -215,7 +215,8 @@ h1 {
 
 /* Le bouton « Regarder » */
 #bouton-regarder {
-  display: block;
+  display: table;
+  text-decoration: none;
   margin-bottom: 32px;
   padding: 14px 40px;
   border: none;
