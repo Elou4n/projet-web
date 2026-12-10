@@ -416,3 +416,48 @@ footer a:focus-visible {
   font-size: 0.7rem;
   cursor: pointer;
 }
+
+/* ----- Page Voyage sombre : seule la photo reste en pleine lumière ----- */
+.page-voyage {
+  background: #100c08;
+  color: #d9cdb4;
+}
+
+.page-voyage header,
+.page-voyage footer {
+  background: #100c08;
+  border: none;
+}
+
+.page-voyage header a {
+  color: #d9cdb4;
+}
+
+/* Les logos passent en blanc */
+.page-voyage header img {
+  filter: brightness(0) invert(1);
+}
+
+.page-voyage header a:hover {
+  background: #2a2117;
+}
+
+.page-voyage a:focus-visible,
+.page-voyage button:focus-visible {
+  outline-color: white;
+}
+
+/* Des photos plus grandes : elles suivent la hauteur de l'écran */
+.page-voyage .diapos {
+  max-width: 760px;
+}
+
+.page-voyage .diapo {
+  box-shadow: 0 0 60px rgba(255, 190, 100, 0.25);
+}
+
+.page-voyage .diapo img {
+  aspect-ratio: auto;
+  height: 75vh;
+  min-height: 420px;
+}
