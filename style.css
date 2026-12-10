@@ -55,6 +55,38 @@ nav {
   gap: 4px;
 }
 
+/* La photo de l'accueil couvre toute la page, avec deux fondus légers */
+.page-accueil {
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 70%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4)),
+    url("img/photos/soleil-savane.jpg") center / cover;
+}
+
+/* Sur l'accueil, les deux barres sont presque transparentes */
+.page-accueil header,
+.page-accueil footer {
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+}
+
+/* Texte et logos en blanc pour rester lisibles sur la photo */
+.page-accueil header a {
+  color: white;
+}
+
+.page-accueil header img {
+  filter: brightness(0) invert(1);
+}
+
+.page-accueil header a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.page-accueil a:focus-visible {
+  outline-color: white;
+}
+
 /* Accueil : tout est aligné à gauche pour une lecture en F */
 .accueil {
   /* Prend toute la place libre */
@@ -62,12 +94,6 @@ nav {
   /* Les marges de côté gardent le texte dans une colonne de 800px */
   padding: 64px max(24px, calc((100% - 800px) / 2));
   color: white;
-  font-size: 1.15rem;
-  /* Deux fondus sombres posés par-dessus la photo */
-  background:
-    linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0)),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7)),
-    url("img/photos/soleil-savane.jpg") center / cover;
   /* Une ombre derrière le texte pour bien le lire */
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
