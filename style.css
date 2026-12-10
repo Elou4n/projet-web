@@ -607,3 +607,102 @@ footer a:focus-visible {
   border-color: #e8a04c;
   opacity: 1;
 }
+
+/* ----- Page Voyage sans défilement : tout tient dans l'écran ----- */
+
+/* La page fait exactement la hauteur de l'écran */
+.page-voyage {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-voyage header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Le contenu prend la place entre l'en-tête et le pied de page */
+.page-voyage .voyage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 8px 12px;
+}
+
+.page-voyage h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+/* La grande photo prend toute la hauteur qui reste */
+.page-voyage .carrousel {
+  flex: 1;
+  min-height: 0;
+}
+
+.page-voyage .diapos,
+.page-voyage .diapo,
+.page-voyage .diapo img {
+  height: 100%;
+  min-height: 0;
+}
+
+.page-voyage .diapo figcaption {
+  padding-top: 40px;
+}
+
+.page-voyage .fleche img {
+  max-height: 40vh;
+}
+
+/* Les miniatures sur une seule ligne, elles rétrécissent s'il le faut */
+.page-voyage .miniatures {
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-voyage .miniature {
+  flex: 0 1 64px;
+  min-width: 0;
+  height: 64px;
+}
+
+/* Un pied de page sur une seule ligne */
+.page-voyage footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+  padding: 4px;
+  font-size: 0.8rem;
+}
+
+.page-voyage footer p {
+  margin: 0;
+}
+
+/* Les crédits ouverts ne prennent qu'une partie de l'écran */
+.page-voyage footer details[open] {
+  flex-basis: 100%;
+  max-height: 30vh;
+  overflow: auto;
+}
+
+/* Sur téléphone : deux lignes de miniatures, plus petites */
+@media (max-width: 700px) {
+  .page-voyage .miniatures {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-voyage .miniature {
+    flex: 0 0 calc((100% - 36px) / 7);
+    height: 40px;
+  }
+}
