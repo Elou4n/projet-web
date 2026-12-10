@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo Voyage : un avion, sans fond -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#333333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Contour de l'avion : nez en haut, deux ailes et la queue -->
+  <path d="M32 5 C35 5 37 9 37 14 V24 L59 37 V44 L37 37 V49 L44 54 V59 L32 56 L20 59 V54 L27 49 V37 L5 44 V37 L27 24 V14 C27 9 29 5 32 5 Z"/>
+</svg>

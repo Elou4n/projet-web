@@ -2,23 +2,44 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <!-- Adapte la page à la largeur du téléphone -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Titre de mon site</title>
+  <!-- Texte affiché dans l'onglet du navigateur -->
+  <title>Afrique du Sud · Accueil</title>
+  <!-- Feuille de style et script du site -->
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- En-tête : langue, titre et menu -->
   <header>
-    <h1>Titre de mon site</h1>
+    <!-- En haut à gauche : lien vers la version anglaise -->
+    <a class="langue" href="index-en.html">
+      <img src="img/globe.svg" alt="" width="24" height="24">
+      FR / EN
+    </a>
+
+    <!-- Titre principal -->
+    <h1>Afrique du Sud</h1>
+
+    <!-- Menu commun à toutes les pages (alt vide : le texte suffit) -->
     <nav>
-      <a href="index.html">Accueil</a>
+      <a href="index.html"><img src="img/accueil.svg" alt="" width="24" height="24"> Accueil</a>
+      <a href="voyage.html"><img src="img/voyage.svg" alt="" width="24" height="24"> Voyage</a>
+      <a href="conseils.html"><img src="img/conseils.svg" alt="" width="24" height="24"> Conseils</a>
     </nav>
   </header>
 
-  <main>
-    <p>Site en construction.</p>
+  <!-- Contenu principal -->
+  <main class="accueil">
+    <!-- Texte provisoire -->
+    <p>Texte provisoire : une phrase qui donne envie de découvrir l'Afrique du Sud.</p>
+
+    <!-- Bouton qui recevra une interaction en JavaScript -->
+    <button type="button" id="bouton-regarder">Regarder</button>
   </main>
 
+  <!-- Pied de page -->
   <footer>
     <p>Prénom Nom · 3MOCINF1 · Gymnase du Bugnon</p>
   </footer>

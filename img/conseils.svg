@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo Conseils : une bulle de message, sans fond -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#333333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Bulle avec sa pointe en bas à gauche -->
+  <path d="M7 10 H57 V45 H28 L15 57 V45 H7 Z"/>
+  <!-- Point au centre, comme sur la maquette -->
+  <circle cx="32" cy="27.5" r="5" fill="#333333"/>
+</svg>
