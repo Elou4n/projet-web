@@ -174,11 +174,27 @@ const champQuestion = document.querySelector("#ranger-question");
 // La conversation, pour que l'IA se souvienne des messages précédents
 let conversation = [];
 
+// Le personnage de Sam : une classe CSS par pose (attente, salut, parle, montre)
+const personnage = document.querySelector("#ranger-perso");
+let minuteurPose;
+
+// Change la pose ; si "retour" est donné, Sam revient au repos après ce délai (ms)
+function changerPose(pose, retour) {
+  clearTimeout(minuteurPose);
+  personnage.className = "ranger-perso pose-" + pose;
+  if (retour) {
+    minuteurPose = setTimeout(function () {
+      personnage.className = "ranger-perso pose-attente";
+    }, retour);
+  }
+}
+
 // Ouvre ou ferme la fenêtre
 function afficherRanger(ouvert) {
   ranger.hidden = !ouvert;
   boutonRanger.setAttribute("aria-expanded", ouvert);
   if (ouvert) {
+    changerPose("salut", 2500); // Sam salue quand on ouvre la fenêtre
     champQuestion.focus();
   } else {
     boutonRanger.focus();
@@ -240,6 +256,7 @@ rangerForm.addEventListener("submit", async function (event) {
   const bulle = ajouterMessage("…", "message-ranger");
   // Pas de deuxième question tant que la réponse n'est pas arrivée
   rangerForm.querySelector("button").disabled = true;
+  changerPose("parle"); // Sam parle pendant qu'il réfléchit
   try {
     bulle.textContent = await demanderIA();
     conversation.push({ role: "assistant", content: bulle.textContent });
@@ -248,5 +265,6 @@ rangerForm.addEventListener("submit", async function (event) {
     conversation.pop();
   }
   rangerForm.querySelector("button").disabled = false;
+  changerPose("montre", 3000); // Sam montre sa réponse, puis revient au repos
   listeMessages.scrollTop = listeMessages.scrollHeight;
 });

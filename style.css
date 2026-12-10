@@ -804,6 +804,42 @@ footer a:focus-visible {
   color: white;
 }
 
+/* Le personnage et le titre côte à côte */
+.ranger-identite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Le personnage vient d'une planche de 4 poses (img/ranger/poses.png).
+   On n'affiche qu'une case à la fois : 72 px × 4 = 288 px de large au total */
+.ranger-perso {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  margin: -6px 0;
+  background-image: url("img/ranger/poses.png");
+  background-repeat: no-repeat;
+  background-size: 288px 72px;
+}
+
+/* Une classe par pose : on décale la planche pour montrer la bonne case */
+.pose-attente {
+  background-position: 0 0;
+}
+
+.pose-salut {
+  background-position: -72px 0;
+}
+
+.pose-parle {
+  background-position: -144px 0;
+}
+
+.pose-montre {
+  background-position: -216px 0;
+}
+
 .ranger-titre button {
   border: none;
   background: none;

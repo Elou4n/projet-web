@@ -7,9 +7,9 @@
   <!-- Texte affiché dans l'onglet du navigateur -->
   <title>Afrique du Sud · Voyage</title>
   <!-- Feuille de style et script du site -->
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=21">
   <script>window.CLE_API_MINICHAT = "mck_2d82ddb5_K3uvD08H0GIaSrz2BLm_9hDt4riswRRY";</script>
-  <script src="script.js?v=20" defer></script>
+  <script src="script.js?v=21" defer></script>
 </head>
 <body class="page-voyage">
   <!-- En-tête : langue et menu -->
@@ -433,7 +433,7 @@
     <!-- Crédits : la liste s'ouvre quand on clique sur le titre -->
     <details>
       <summary>Crédits et sources</summary>
-      <p>Images : logos (globe, maison, avion, bulle, flèches) dessinés en SVG avec l'IA Claude. Icônes des conseils et icône du ranger générées par IA avec MiniChat.</p>
+      <p>Images : logos (globe, maison, avion, bulle, flèches) dessinés en SVG avec l'IA Claude. Icônes des conseils, icône et personnage du ranger (4 poses) générés par IA avec MiniChat.</p>
       <p>Photos : prises en Afrique du Sud en 2024.</p>
       <p>Polices : Georgia et Trebuchet MS, des polices déjà installées sur l'ordinateur.</p>
       <p>Faits sur Johannesburg : <a href="https://fr.wikipedia.org/wiki/Johannesbourg">Wikipédia, « Johannesbourg »</a>, consulté le 10 décembre 2026.</p>
@@ -466,7 +466,10 @@
 
   <section class="ranger" id="ranger" aria-label="Sam, ranger de safari" hidden>
     <div class="ranger-titre">
-      <strong><img src="img/icones/ranger.png" alt="" class="icone-ranger"> Sam, ranger de safari</strong>
+      <div class="ranger-identite">
+        <div class="ranger-perso pose-attente" id="ranger-perso" aria-hidden="true"></div>
+        <strong>Sam, ranger de safari</strong>
+      </div>
       <button type="button" id="ranger-fermer" aria-label="Fermer la discussion">✕</button>
     </div>
     <div class="ranger-messages" id="ranger-messages" aria-live="polite">
