@@ -720,3 +720,26 @@ footer a:focus-visible {
     height: 48px;
   }
 }
+
+/* Beaucoup de photos : les miniatures sur deux lignes */
+.page-voyage .miniatures {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  max-width: 940px;
+}
+
+.page-voyage .miniature {
+  flex: 0 0 50px;
+  height: 42px;
+  border-width: 2px;
+  border-radius: 6px;
+}
+
+/* Sur téléphone, des miniatures encore plus petites */
+@media (max-width: 700px) {
+  .page-voyage .miniature {
+    flex: 0 0 28px;
+    height: 28px;
+  }
+}
