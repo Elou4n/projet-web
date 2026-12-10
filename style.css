@@ -98,8 +98,16 @@ nav {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
+/* Un très grand titre qui s'adapte à la largeur de l'écran */
+.accueil h1 {
+  font-size: clamp(2.8rem, 9vw, 6rem);
+  line-height: 1.05;
+}
+
+/* Une description plus petite */
 .accueil p {
-  max-width: 600px;
+  max-width: 480px;
+  font-size: 0.95rem;
 }
 
 /* Le titre : la première chose qu'on lit */
@@ -273,5 +281,9 @@ footer a:focus-visible {
 
   h1 {
     font-size: 2rem;
+  }
+
+  .accueil h1 {
+    font-size: 3rem;
   }
 }
