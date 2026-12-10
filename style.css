@@ -1121,3 +1121,20 @@ footer a:focus-visible {
     text-align: center;
   }
 }
+
+/* La case « me laisser tranquille », discrète en bas de la fenêtre */
+.tranquille {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+}
+
+/* La case ne prend pas le style du champ e-mail (.newsletter input) */
+.newsletter .tranquille input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}

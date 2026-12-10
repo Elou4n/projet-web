@@ -7,9 +7,9 @@
   <!-- Text shown in the browser tab -->
   <title>South Africa · Trip</title>
   <!-- Same style sheet and script as the French page -->
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
   <script>window.CLE_API_MINICHAT = "mck_2d82ddb5_K3uvD08H0GIaSrz2BLm_9hDt4riswRRY";</script>
-  <script src="script.js?v=25" defer></script>
+  <script src="script.js?v=26" defer></script>
 </head>
 <body class="page-voyage">
   <!-- Header: language and menu -->
@@ -461,6 +461,12 @@
       <p>Your address was neither sent nor saved.</p>
       <button type="button" class="bouton-piege" id="newsletter-fermer">Close</button>
     </div>
+
+    <!-- La case promet « moins de 30 minutes »… et ne laisse tranquille que 10 minutes -->
+    <p class="tranquille">
+      <input type="checkbox" id="newsletter-tranquille">
+      <label for="newsletter-tranquille">Leave me alone for less than 30 minutes</label>
+    </p>
   </dialog>
 
   <!-- Chatbot: Sam, the safari ranger -->

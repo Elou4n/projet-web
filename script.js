@@ -76,18 +76,43 @@ const popup = document.querySelector("#newsletter");
 const formulaire = document.querySelector("#newsletter-form");
 const revelation = document.querySelector("#newsletter-revelation");
 
-// Devient vrai quand la personne a « donné » son adresse : on arrête alors
-let inscrit = false;
+// La case « me laisser tranquille »
+const caseTranquille = document.querySelector("#newsletter-tranquille");
+
+// Heure avant laquelle la fenêtre ne doit pas revenir.
+// Gardée dans sessionStorage pour valoir aussi sur les autres pages (ce n'est qu'une heure, pas une donnée personnelle)
+let pasAvant = Number(sessionStorage.getItem("newsletterPasAvant")) || 0;
+
 // Dernière fois où on a vu la fenêtre ouverte (sert à savoir depuis quand elle est fermée)
 let derniereFois = 0;
 
-// Ouvre la fenêtre, sauf si elle est déjà ouverte ou si la personne est « inscrite »
+// Laisse la personne tranquille pendant « ms » millisecondes (on ne raccourcit jamais une pause)
+function laisserTranquille(ms) {
+  pasAvant = Math.max(pasAvant, Date.now() + ms);
+  sessionStorage.setItem("newsletterPasAvant", pasAvant);
+}
+
+// La case promet « moins de 30 minutes »… mais on ne laisse tranquille que 10 minutes
+function appliquerCase() {
+  if (caseTranquille.checked) {
+    laisserTranquille(10 * 60 * 1000);
+  }
+}
+
+// Ouvre la fenêtre, sauf si elle est déjà ouverte ou si on est dans une pause
 function ouvrirNewsletter() {
-  if (inscrit || popup.open) {
+  if (popup.open || Date.now() < pasAvant) {
     return;
   }
+  // On remet la fenêtre à zéro : formulaire visible, case décochée
+  formulaire.hidden = false;
+  revelation.hidden = true;
+  caseTranquille.checked = false;
   popup.showModal();
 }
+
+// Fermée avec la touche Échap : la case compte aussi
+popup.addEventListener("close", appliquerCase);
 
 // Moment 1 : 5 secondes après l'arrivée, en pleine lecture
 setTimeout(ouvrirNewsletter, 5000);
@@ -125,17 +150,20 @@ if (suivant) {
 formulaire.addEventListener("submit", function (event) {
   event.preventDefault(); // empêche tout envoi du formulaire
   formulaire.reset(); // efface l'adresse tapée
-  inscrit = true; // la fenêtre ne reviendra plus
+  // Après une adresse (vraie ou fausse) : 2 min 30 de pause, puis elle revient
+  laisserTranquille(150 * 1000);
   formulaire.hidden = true;
   revelation.hidden = false;
 });
 
 // Les deux boutons qui ferment la fenêtre
 document.querySelector("#newsletter-refus").addEventListener("click", function () {
+  appliquerCase();
   popup.close();
 });
 
 document.querySelector("#newsletter-fermer").addEventListener("click", function () {
+  appliquerCase();
   popup.close();
 });
 
