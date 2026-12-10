@@ -7,8 +7,8 @@
   <!-- Texte affiché dans l'onglet du navigateur -->
   <title>Afrique du Sud · Conseils</title>
   <!-- Feuille de style et script du site -->
-  <link rel="stylesheet" href="style.css?v=15">
-  <script src="script.js?v=15" defer></script>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="script.js?v=16" defer></script>
 </head>
 <body>
   <!-- En-tête : langue et menu -->
@@ -133,6 +133,7 @@
       <p>Faits sur Johannesburg : <a href="https://fr.wikipedia.org/wiki/Johannesbourg">Wikipédia, « Johannesbourg »</a>, consulté le 10 décembre 2026.</p>
       <p>Conseils : Wikivoyage (<a href="https://en.wikivoyage.org/wiki/South_Africa">South Africa</a>, <a href="https://en.wikivoyage.org/wiki/Kruger_National_Park">Kruger National Park</a>, <a href="https://en.wikivoyage.org/wiki/Driving_in_South_Africa">Driving in South Africa</a>), consulté le 10 décembre 2026.</p>
       <p>Code et textes réalisés avec l'aide de l'IA Claude.</p>
+      <p>Chatbot : modèle Ministral, via l'API MiniChat.</p>
     </details>
   </footer>
 
@@ -154,5 +155,23 @@
       <button type="button" class="bouton-piege" id="newsletter-fermer">Fermer</button>
     </div>
   </dialog>
+
+  <!-- Chatbot : Sam, le ranger de safari -->
+  <button type="button" class="bouton-ranger" id="ranger-ouvrir" aria-expanded="false" aria-controls="ranger">🤠 Demander au ranger</button>
+
+  <section class="ranger" id="ranger" aria-label="Sam, ranger de safari" hidden>
+    <div class="ranger-titre">
+      <strong>🤠 Sam, ranger de safari</strong>
+      <button type="button" id="ranger-fermer" aria-label="Fermer la discussion">✕</button>
+    </div>
+    <div class="ranger-messages" id="ranger-messages" aria-live="polite">
+      <p class="message-ranger">Salut voyageur ! Moi c'est Sam, ton ranger. Pose-moi tes questions sur le voyage en Afrique du Sud.</p>
+    </div>
+    <form class="ranger-saisie" id="ranger-form">
+      <input type="text" id="ranger-question" aria-label="Ta question" placeholder="Je peux sortir de la voiture ?" maxlength="300" autocomplete="off" required>
+      <button type="submit">Envoyer</button>
+    </form>
+    <p class="ranger-note">Les réponses de l'IA peuvent contenir des erreurs. N'écris pas d'informations personnelles.</p>
+  </section>
 </body>
 </html>

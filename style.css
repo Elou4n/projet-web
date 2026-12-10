@@ -743,3 +743,125 @@ footer a:focus-visible {
     height: 28px;
   }
 }
+
+/* ----- Chatbot du ranger ----- */
+
+/* Le bouton reste en bas à droite de l'écran */
+.bouton-ranger {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  padding: 12px 18px;
+  border: 2px solid #ecd9ad;
+  border-radius: 30px;
+  background: #3f5226;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* La fenêtre de discussion, au-dessus du bouton */
+.ranger {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100% - 32px));
+  height: min(480px, calc(100vh - 100px));
+  overflow: hidden;
+  border: 3px solid #3f5226;
+  border-radius: 14px;
+  background: #fff8ea;
+  color: #3b2a14;
+  font-size: 0.95rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Sans cette règle, display: flex afficherait la fenêtre même cachée */
+.ranger[hidden] {
+  display: none;
+}
+
+.ranger-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #3f5226;
+  color: white;
+}
+
+.ranger-titre button {
+  border: none;
+  background: none;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* La liste des messages défile quand elle est longue */
+.ranger-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.ranger-messages p {
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+
+/* Le ranger parle à gauche, le voyageur à droite */
+.message-ranger {
+  align-self: flex-start;
+  background: #ecd9ad;
+}
+
+.message-voyageur {
+  align-self: flex-end;
+  background: #a8480c;
+  color: white;
+}
+
+.ranger-saisie {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+}
+
+.ranger-saisie input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border: 2px solid #3f5226;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.ranger-saisie button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #a8480c;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ranger-note {
+  margin: 0;
+  padding: 0 10px 8px;
+  font-size: 0.7rem;
+}

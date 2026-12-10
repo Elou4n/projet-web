@@ -7,8 +7,8 @@
   <!-- Text shown in the browser tab -->
   <title>South Africa · Trip</title>
   <!-- Same style sheet and script as the French page -->
-  <link rel="stylesheet" href="style.css?v=15">
-  <script src="script.js?v=15" defer></script>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="script.js?v=16" defer></script>
 </head>
 <body class="page-voyage">
   <!-- Header: language and menu -->
@@ -437,6 +437,7 @@
       <p>Fonts: Georgia and Trebuchet MS, fonts already installed on the computer.</p>
       <p>Facts about Johannesburg: <a href="https://en.wikipedia.org/wiki/Johannesburg">Wikipedia, "Johannesburg"</a>, accessed on 10 December 2026.</p>
       <p>Code and texts made with the help of the Claude AI.</p>
+      <p>Chatbot: Ministral model, through the MiniChat API.</p>
     </details>
   </footer>
 
@@ -458,5 +459,23 @@
       <button type="button" class="bouton-piege" id="newsletter-fermer">Close</button>
     </div>
   </dialog>
+
+  <!-- Chatbot: Sam, the safari ranger -->
+  <button type="button" class="bouton-ranger" id="ranger-ouvrir" aria-expanded="false" aria-controls="ranger">🤠 Ask the ranger</button>
+
+  <section class="ranger" id="ranger" aria-label="Sam, safari ranger" hidden>
+    <div class="ranger-titre">
+      <strong>🤠 Sam, safari ranger</strong>
+      <button type="button" id="ranger-fermer" aria-label="Close the chat">✕</button>
+    </div>
+    <div class="ranger-messages" id="ranger-messages" aria-live="polite">
+      <p class="message-ranger">Hello traveller! I am Sam, your ranger. Ask me anything about the trip to South Africa.</p>
+    </div>
+    <form class="ranger-saisie" id="ranger-form">
+      <input type="text" id="ranger-question" aria-label="Your question" placeholder="Can I get out of the car?" maxlength="300" autocomplete="off" required>
+      <button type="submit">Send</button>
+    </form>
+    <p class="ranger-note">AI answers may contain mistakes. Do not type personal information.</p>
+  </section>
 </body>
 </html>
