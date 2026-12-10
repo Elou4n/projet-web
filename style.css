@@ -274,6 +274,14 @@ h1 {
   object-fit: cover;
 }
 
+.conseil .cadre-bas {
+  object-position: center 74%;
+}
+
+.conseil .cadre-haut {
+  object-position: center 30%;
+}
+
 .conseil summary:focus-visible {
   outline: 3px solid #1f5c2e;
   outline-offset: -3px;
