@@ -7,8 +7,8 @@
   <!-- Text shown in the browser tab -->
   <title>South Africa · Tips</title>
   <!-- Same style sheet and script as the French page -->
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <!-- Header: language and menu -->
@@ -76,5 +76,24 @@
       <p>Code and texts made with the help of the Claude AI.</p>
     </details>
   </footer>
+
+  <!-- Fake newsletter popup (deliberate dark pattern) -->
+  <dialog class="newsletter" id="newsletter">
+    <form id="newsletter-form">
+      <h2>🦁 Just one more step!</h2>
+      <label for="newsletter-email">Enter your email to continue</label>
+      <input type="email" id="newsletter-email" placeholder="you@example.com" autocomplete="off" required>
+      <button type="submit" class="bouton-piege">Continue ➜</button>
+      <p class="petit-texte">By continuing, you agree to receive the Safari Club newsletter.</p>
+      <button type="button" class="bouton-refus" id="newsletter-refus">no thanks</button>
+    </form>
+
+    <div id="newsletter-revelation" hidden>
+      <h2>You just got tricked!</h2>
+      <p>That was a dark pattern: "Continue" signed you up to a fake newsletter.</p>
+      <p>Your address was neither sent nor saved.</p>
+      <button type="button" class="bouton-piege" id="newsletter-fermer">Close</button>
+    </div>
+  </dialog>
 </body>
 </html>

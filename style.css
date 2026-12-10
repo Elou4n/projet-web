@@ -362,3 +362,57 @@ footer a:focus-visible {
     font-size: 3rem;
   }
 }
+
+/* ----- Newsletter (dark pattern volontaire) ----- */
+
+.newsletter {
+  max-width: 320px;
+  padding: 24px;
+  border: none;
+  border-radius: 16px;
+  background: #fff8ea;
+  color: #3b2a14;
+  text-align: center;
+}
+
+/* Le fond assombri derrière la fenêtre */
+.newsletter::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.newsletter input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 1rem;
+}
+
+/* Le gros bouton qui attire l'œil */
+.bouton-piege {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #a8480c;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* La phrase importante, écrite en tout petit */
+.petit-texte {
+  font-size: 0.65rem;
+}
+
+/* Le refus, qui ressemble à peine à un bouton */
+.bouton-refus {
+  border: none;
+  background: none;
+  color: #6b6b6b;
+  font-size: 0.7rem;
+  cursor: pointer;
+}

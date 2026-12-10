@@ -38,3 +38,56 @@ if (diapos.length > 0) {
     }
   });
 }
+
+// ----- Newsletter fictive (dark pattern volontaire) -----
+
+const popup = document.querySelector("#newsletter");
+const formulaire = document.querySelector("#newsletter-form");
+const revelation = document.querySelector("#newsletter-revelation");
+
+// Ouvre la fenêtre une seule fois par visite
+function ouvrirNewsletter() {
+  if (!sessionStorage.getItem("newsletterVue")) {
+    popup.showModal();
+    // On retient seulement que la fenêtre a été vue, jamais l'adresse
+    sessionStorage.setItem("newsletterVue", "oui");
+  }
+}
+
+// Moment 1 : après 10 secondes, en pleine lecture
+setTimeout(ouvrirNewsletter, 10000);
+
+// Moment 2 : quand la souris sort par le haut, pour quitter la page
+document.documentElement.addEventListener("mouseleave", function (event) {
+  if (event.clientY <= 0) {
+    ouvrirNewsletter();
+  }
+});
+
+// Moment 3 : au 3e clic sur la flèche, quand on clique sans réfléchir
+let clics = 0;
+if (suivant) {
+  suivant.addEventListener("click", function () {
+    clics = clics + 1;
+    if (clics === 3) {
+      ouvrirNewsletter();
+    }
+  });
+}
+
+// Clic sur « Continuer » : on montre la révélation
+formulaire.addEventListener("submit", function (event) {
+  event.preventDefault(); // empêche tout envoi du formulaire
+  formulaire.reset(); // efface l'adresse tapée
+  formulaire.hidden = true;
+  revelation.hidden = false;
+});
+
+// Les deux boutons qui ferment la fenêtre
+document.querySelector("#newsletter-refus").addEventListener("click", function () {
+  popup.close();
+});
+
+document.querySelector("#newsletter-fermer").addEventListener("click", function () {
+  popup.close();
+});

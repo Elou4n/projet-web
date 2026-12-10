@@ -7,8 +7,8 @@
   <!-- Texte affiché dans l'onglet du navigateur -->
   <title>Afrique du Sud · Conseils</title>
   <!-- Feuille de style et script du site -->
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <!-- En-tête : langue et menu -->
@@ -76,5 +76,24 @@
       <p>Code et textes réalisés avec l'aide de l'IA Claude.</p>
     </details>
   </footer>
+
+  <!-- Fenêtre de la newsletter fictive (dark pattern volontaire) -->
+  <dialog class="newsletter" id="newsletter">
+    <form id="newsletter-form">
+      <h2>🦁 Plus qu'une étape !</h2>
+      <label for="newsletter-email">Entrez votre e-mail pour continuer</label>
+      <input type="email" id="newsletter-email" placeholder="vous@exemple.ch" autocomplete="off" required>
+      <button type="submit" class="bouton-piege">Continuer ➜</button>
+      <p class="petit-texte">En continuant, vous acceptez de recevoir la newsletter Safari Club.</p>
+      <button type="button" class="bouton-refus" id="newsletter-refus">non merci</button>
+    </form>
+
+    <div id="newsletter-revelation" hidden>
+      <h2>Vous venez de vous faire piéger !</h2>
+      <p>C'était un dark pattern : « Continuer » vous inscrivait à une newsletter fictive.</p>
+      <p>Votre adresse n'a été ni envoyée ni enregistrée.</p>
+      <button type="button" class="bouton-piege" id="newsletter-fermer">Fermer</button>
+    </div>
+  </dialog>
 </body>
 </html>
