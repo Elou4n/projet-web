@@ -308,13 +308,19 @@ async function danser() {
 }
 
 async function marcher() {
-  // il part vers la gauche en marchant, regarde autour de lui, puis revient
-  boutonRanger.classList.add("decale");
-  await alterner(["marche1", "marche2"], 260, 7);
-  poseFlottant("pense");
-  await pause(1500);
+  const pas = ["pas1", "pas2", "pas3", "pas4"];
+  // Il part vers la gauche : on le retourne pour qu'il regarde où il va
+  boutonRanger.classList.add("decale", "vers-gauche");
+  await alterner(pas, 200, 8);
+  // Il s'arrête, se tourne vers nous et réfléchit
+  boutonRanger.classList.remove("vers-gauche");
+  if (peutBouger()) {
+    poseFlottant("pense");
+    await pause(1500);
+  }
+  // Il revient vers la droite, sans miroir : il regarde à droite
   boutonRanger.classList.remove("decale");
-  await alterner(["marche2", "marche1"], 260, 7);
+  await alterner(pas, 200, 8);
 }
 
 async function appeler() {
@@ -328,7 +334,7 @@ async function vivre() {
     await pause(5000 + Math.random() * 4000);
     if (peutBouger() && !document.hidden) {
       await actions[Math.floor(Math.random() * actions.length)]();
-      boutonRanger.classList.remove("decale", "rebond");
+      boutonRanger.classList.remove("decale", "rebond", "vers-gauche");
       poseFlottant("repos");
     }
   }
@@ -344,7 +350,7 @@ function afficherRanger(ouvert) {
   ranger.hidden = !ouvert;
   boutonRanger.setAttribute("aria-expanded", ouvert);
   if (ouvert) {
-    boutonRanger.classList.remove("decale", "rebond");
+    boutonRanger.classList.remove("decale", "rebond", "vers-gauche");
     poseFlottant("repos");
     changerPose("salut", 2500); // Sam salue quand on ouvre la fenêtre
     champQuestion.focus();

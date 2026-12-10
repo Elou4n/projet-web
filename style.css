@@ -763,7 +763,7 @@ footer a:focus-visible {
   display: none;
 }
 
-/* Sam vient de deux planches de poses : poses.png (repos) et poses2.png (le reste).
+/* Sam vient de trois planches de poses : poses.png (repos), poses2.png et marche.png.
    Chaque case est affichée en 120 px de côté */
 .ranger-flottant {
   display: block;
@@ -784,8 +784,6 @@ footer a:focus-visible {
 .f-danse1,
 .f-danse2,
 .f-saut,
-.f-marche1,
-.f-marche2,
 .f-pense,
 .f-montre {
   background-image: url("img/ranger/poses2.png");
@@ -808,20 +806,41 @@ footer a:focus-visible {
   background-position: -360px 0;
 }
 
-.f-marche1 {
-  background-position: 0 -120px;
-}
-
-.f-marche2 {
-  background-position: -120px -120px;
-}
-
 .f-pense {
   background-position: -240px -120px;
 }
 
 .f-montre {
   background-position: -360px -120px;
+}
+
+/* La marche de profil : 4 images (marche.png), Sam regarde vers la droite */
+.f-pas1,
+.f-pas2,
+.f-pas3,
+.f-pas4 {
+  background-image: url("img/ranger/marche.png");
+}
+
+.f-pas1 {
+  background-position: 0 0;
+}
+
+.f-pas2 {
+  background-position: -120px 0;
+}
+
+.f-pas3 {
+  background-position: -240px 0;
+}
+
+.f-pas4 {
+  background-position: -360px 0;
+}
+
+/* Quand il va vers la gauche, on le retourne comme dans un miroir */
+.bouton-ranger.vers-gauche .ranger-flottant {
+  transform: scaleX(-1);
 }
 
 /* La fenêtre de discussion, au-dessus de Sam */
@@ -953,12 +972,6 @@ footer a:focus-visible {
   color: white;
   font-weight: bold;
   cursor: pointer;
-}
-
-.ranger-note {
-  margin: 0;
-  padding: 0 10px 8px;
-  font-size: 0.7rem;
 }
 
 /* ===== Écrans plus petits ===== */
