@@ -627,9 +627,10 @@ function lancer(vx, vy) {
       enVol = false;
       boutonRanger.style.rotate = "";
       placerSam(x, hauteurSol());
-      // Tombé pas trop vite (pas de trop haut, pas lancé fort) : il se rattrape sur ses pieds.
-      // Sinon il s'écrase KO.
-      if (vy < 20 && Math.abs(vx) < 8) {
+      // Tombé d'au plus la moitié de l'écran (et pas lancé fort de côté) : il se rattrape sur ses pieds.
+      // Plus haut, il s'écrase KO. Vitesse d'une chute d'une demi-hauteur d'écran : racine(2 × gravité × hauteur)
+      const vitesseMax = Math.sqrt(2 * 1.2 * (window.innerHeight / 2));
+      if (vy < vitesseMax && Math.abs(vx) < 8) {
         retomberSurSesPieds();
       } else {
         ecraser();

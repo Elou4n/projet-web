@@ -748,17 +748,18 @@ footer a:focus-visible {
 }
 
 /* Les deux poses KO (ko.png), couché par terre */
-.f-ko1,
-.f-ko2 {
+.ranger-flottant.f-ko1,
+.ranger-flottant.f-ko2 {
   background-image: url("img/ranger/ko.png");
+  /* ko.png fait 2 cases de 256 px : on garde cette taille (sinon .ranger-flottant la remplace par 480 px et les poses sont déformées et coupées) */
   background-size: 240px 120px;
 }
 
-.f-ko1 {
+.ranger-flottant.f-ko1 {
   background-position: 0 0;
 }
 
-.f-ko2 {
+.ranger-flottant.f-ko2 {
   background-position: -120px 0;
 }
 
